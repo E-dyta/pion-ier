@@ -1,0 +1,215 @@
+.coop__band {
+  background-color: var(--color-lime);
+  overflow: hidden;
+}
+
+.coop__band-inner {
+  position: relative;
+  padding-top: 4.25em; /* 68px */
+  padding-bottom: 3.5em;
+}
+
+.coop__decor {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 15.08em; /* 241px */
+}
+
+.coop__body {
+  padding-top: 4em;
+  padding-bottom: 6.875em;
+  background-color: var(--color-cream);
+}
+
+.coop__intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 4.5em;
+  align-items: start;
+}
+
+.coop__table-wrap {
+  margin-top: 2.5em;
+}
+
+.coop__table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border: 1px solid var(--color-border);
+  line-height: 1.5;
+}
+
+.coop__table th,
+.coop__table td {
+  padding: 1em 1.25em 1.0625em;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--color-border);
+}
+
+.coop__table thead th,
+.coop__table thead td {
+  background-color: var(--color-green);
+  color: var(--color-cream);
+  font-weight: 700;
+  border-color: var(--color-green-soft);
+}
+
+.coop__table thead th span {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.8125em; /* 13px */
+  font-weight: 400;
+  color: rgb(250 245 231 / 0.75);
+}
+
+.coop__table tr > :first-child {
+  width: 17%;
+}
+
+.coop__table tbody th {
+  font-weight: 700;
+  color: var(--color-green);
+  background-color: var(--color-cream);
+}
+
+.coop__table tbody td {
+  background-color: var(--color-white);
+}
+
+.coop__table tbody td:first-child {
+  background-color: var(--color-cream);
+}
+
+.coop__row--tint td:not(:first-child) {
+  background-color: var(--color-yellow-pale);
+}
+
+.coop__cards {
+  display: grid;
+  grid-template-columns: 34.375em 1fr; /* 550px + rest */
+  column-gap: 1.25em;
+  margin-top: 1.5em;
+}
+
+.coop__card {
+  padding: 1.375em 1.375em 1.5em;
+  border-radius: var(--radius-md);
+  line-height: 1.5;
+}
+
+.coop__card p {
+  margin-top: 0.35em;
+}
+
+.coop__card--green {
+  background-color: var(--color-green);
+  color: var(--color-cream);
+}
+
+.coop__card--pale {
+  background-color: var(--color-yellow-pale);
+}
+
+@media screen and (max-width: 991px) {
+  .coop__decor {
+    width: 11em;
+  }
+
+  .coop__intro {
+    grid-template-columns: 1fr;
+    row-gap: 1em;
+  }
+
+  .coop__table th,
+  .coop__table td {
+    padding: 1em 0.875em;
+  }
+
+  .coop__table .btn {
+    width: 100%;
+  }
+
+  .coop__cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .coop__body {
+    padding-top: 3em;
+    padding-bottom: 5em;
+  }
+}
+
+/* Mobile: each path becomes its own card */
+@media screen and (max-width: 767px) {
+  .coop__decor {
+    opacity: 0.5;
+  }
+
+  .coop__table,
+  .coop__table tbody,
+  .coop__table tr,
+  .coop__table th,
+  .coop__table td {
+    display: block;
+    width: auto;
+  }
+
+  .coop__table {
+    border: 0;
+  }
+
+  .coop__table thead {
+    display: none;
+  }
+
+  .coop__table tr {
+    margin-bottom: 1.25em;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .coop__table tr > :first-child {
+    width: auto;
+  }
+
+  .coop__table tbody th {
+    background-color: var(--color-green);
+    color: var(--color-cream);
+  }
+
+  .coop__table th,
+  .coop__table td {
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .coop__table td:empty {
+    display: none;
+  }
+
+  .coop__table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.25em;
+    font-size: 0.8125em;
+    font-weight: 700;
+    color: var(--color-green);
+  }
+
+  .coop__row--cta td::before {
+    content: none;
+  }
+
+  .coop__cards {
+    grid-template-columns: 1fr;
+    row-gap: 1em;
+  }
+
+  .coop__body {
+    padding-bottom: 4em;
+  }
+}
