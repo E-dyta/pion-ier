@@ -1,71 +1,53 @@
 import Image from "next/image";
+import type { Dictionary } from "@/i18n";
 import { images } from "@/lib/images";
 import "./Solution.css";
 
-const elements = [
-  ["Wieża hydroponiczna", "25 miejsc na rośliny, uprawa bez gleby dzięki obiegowi wody z pożywką"],
-  ["Oświetlenie LED full spectrum", "światło do fotosyntezy niezależnie od warunków zewnętrznych"],
-  ["Namiot uprawowy", "kontrolowana przestrzeń: światło, temperatura, wilgotność"],
-  ["Wentylacja", "wymiana powietrza i stabilne warunki"],
-  ["Napowietrzanie", "więcej tlenu dla systemu korzeniowego"],
-  ["Elementy bezpieczeństwa", "przedłużacze, mocowania, prowadzenie przewodów"],
-];
-
+/** Same order as `solution.detailCaptions` in the dictionaries. */
 const details = [
-  {
-    image: images.solutionDiagram,
-    caption: "Pompa tłoczy wodę z pożywką na górę wieży, a ta spływa z powrotem do zbiornika.",
-  },
-  {
-    image: images.solutionPlants,
-    caption: "Rośliny rosną bez gleby, a korzenie mają stały dostęp do wody i składników mineralnych.",
-  },
-  {
-    image: images.solutionCorridor,
-    caption: "Stanowisko jest mobilne – może stanąć w sali lub na korytarzu.",
-  },
-];
+  { image: images.solutionDiagram, alt: "solutionDiagram" },
+  { image: images.solutionPlants, alt: "solutionPlants" },
+  { image: images.solutionCorridor, alt: "solutionCorridor" },
+] as const;
 
-export default function Solution() {
+export default function Solution({ t }: { t: Dictionary }) {
+  const c = t.solution;
   return (
-    <section className="solution section section--green" id="rozwiazanie">
+    <section className="solution section section--green" id={t.ids.solution}>
       <div className="container">
         <div className="solution__grid">
           <figure className="solution__photo">
             <Image
               className="figure__img"
               src={images.solutionTwoTowers.src}
-              alt={images.solutionTwoTowers.alt}
+              alt={t.alt.solutionTwoTowers}
               width={images.solutionTwoTowers.width}
               height={images.solutionTwoTowers.height}
               sizes="(max-width: 991px) 100vw, 33vw"
             />
-            <figcaption className="figure__caption">Dwie wieże PION.ier z oświetleniem LED i wentylacją.</figcaption>
+            <figcaption className="figure__caption">{c.photoCaption}</figcaption>
           </figure>
 
           <div className="solution__content">
-            <span className="eyebrow eyebrow--lime">Rozwiązanie</span>
+            <span className="eyebrow eyebrow--lime">{c.eyebrow}</span>
             <h2 className="title title--light">
-              <span>Mikrolaboratorium, które mieści się w jednej sali</span>
+              <span>{c.title}</span>
             </h2>
-            <p className="solution__lead">
-              Modułowe, mobilne stanowisko edukacyjno-badawcze do całorocznych upraw hydroponicznych i eksperymentów w
-              kontrolowanych warunkach.
-            </p>
+            <p className="solution__lead">{c.lead}</p>
 
             <table className="solution__table">
               <thead>
                 <tr>
                   <th scope="col" className="eyebrow eyebrow--lime">
-                    Element
+                    {c.colElement}
                   </th>
                   <th scope="col" className="eyebrow eyebrow--lime">
-                    Funkcja
+                    {c.colFunction}
                   </th>
                 </tr>
               </thead>
               <tbody>
-                {elements.map(([name, fn]) => (
+                {c.elements.map(([name, fn]) => (
                   <tr key={name}>
                     <th scope="row">{name}</th>
                     <td>{fn}</td>
@@ -75,23 +57,23 @@ export default function Solution() {
             </table>
 
             <p className="solution__note">
-              <span className="note">[Wersje zestawu: 1 lub 2 wieże – do potwierdzenia]</span>
+              <span className="note">{c.note}</span>
             </p>
           </div>
         </div>
 
         <div className="solution__details">
-          {details.map((d) => (
+          {details.map((d, i) => (
             <figure key={d.image.src}>
               <Image
                 className="figure__img solution__detail-img"
                 src={d.image.src}
-                alt={d.image.alt}
+                alt={t.alt[d.alt]}
                 width={d.image.width}
                 height={d.image.height}
                 sizes="(max-width: 767px) 100vw, 25vw"
               />
-              <figcaption className="figure__caption">{d.caption}</figcaption>
+              <figcaption className="figure__caption">{c.detailCaptions[i]}</figcaption>
             </figure>
           ))}
         </div>

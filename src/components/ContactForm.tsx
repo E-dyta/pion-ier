@@ -2,17 +2,11 @@
 
 import { useActionState } from "react";
 import { sendContact, type ContactState } from "@/app/actions";
-
-const who = [
-  { value: "szkola", label: "Szkoła lub placówka" },
-  { value: "jst", label: "JST lub instytucja publiczna" },
-  { value: "biznes", label: "Biznes i sponsoring" },
-  { value: "inna", label: "Inna organizacja" },
-];
+import type { Dictionary, Locale } from "@/i18n";
 
 const initial: ContactState = { status: "idle" };
 
-export default function ContactForm() {
+export default function ContactForm({ lang, t }: { lang: Locale; t: Dictionary["form"] }) {
   const [state, action, pending] = useActionState(sendContact, initial);
   const v = state.values ?? {};
   const e = state.errors ?? {};
@@ -20,7 +14,7 @@ export default function ContactForm() {
   if (state.status === "success") {
     return (
       <div className="contact__form contact__form--done" role="status">
-        <h3>Wiadomość wysłana</h3>
+        <h3>{t.doneTitle}</h3>
         <p>{state.message}</p>
       </div>
     );
@@ -28,13 +22,16 @@ export default function ContactForm() {
 
   return (
     <form className="contact__form" action={action} noValidate>
+      {/* Tells the server action which language to answer in */}
+      <input type="hidden" name="lang" value={lang} />
+
       <fieldset className="contact__fieldset">
-        <legend className="contact__label">Kogo reprezentujesz? *</legend>
+        <legend className="contact__label">{t.whoLegend}</legend>
         <div className="contact__radios">
-          {who.map((opt) => (
-            <label key={opt.value} className="contact__check">
-              <input type="radio" name="who" value={opt.value} defaultChecked={v.who === opt.value} required />
-              {opt.label}
+          {Object.entries(t.who).map(([value, label]) => (
+            <label key={value} className="contact__check">
+              <input type="radio" name="who" value={value} defaultChecked={v.who === value} required />
+              {label}
             </label>
           ))}
         </div>
@@ -44,14 +41,14 @@ export default function ContactForm() {
       <div className="contact__row">
         <div className="contact__field">
           <label className="contact__label" htmlFor="cf-name">
-            Imię i nazwisko *
+            {t.name}
           </label>
           <input
             id="cf-name"
             name="name"
             type="text"
             autoComplete="name"
-            placeholder="Anna Kowalska"
+            placeholder={t.namePlaceholder}
             defaultValue={v.name}
             aria-invalid={!!e.name}
             aria-describedby={e.name ? "cf-name-err" : undefined}
@@ -65,14 +62,14 @@ export default function ContactForm() {
         </div>
         <div className="contact__field">
           <label className="contact__label" htmlFor="cf-institution">
-            Instytucja *
+            {t.institution}
           </label>
           <input
             id="cf-institution"
             name="institution"
             type="text"
             autoComplete="organization"
-            placeholder="Nazwa instytucji"
+            placeholder={t.institutionPlaceholder}
             defaultValue={v.institution}
             aria-invalid={!!e.institution}
             aria-describedby={e.institution ? "cf-institution-err" : undefined}
@@ -88,14 +85,14 @@ export default function ContactForm() {
 
       <div className="contact__field">
         <label className="contact__label" htmlFor="cf-email">
-          E-mail *
+          {t.email}
         </label>
         <input
           id="cf-email"
           name="email"
           type="email"
           autoComplete="email"
-          placeholder="adres@instytucja.pl"
+          placeholder={t.emailPlaceholder}
           defaultValue={v.email}
           aria-invalid={!!e.email}
           aria-describedby={e.email ? "cf-email-err" : undefined}
@@ -110,20 +107,20 @@ export default function ContactForm() {
 
       <div className="contact__field">
         <label className="contact__label" htmlFor="cf-message">
-          Wiadomość
+          {t.message}
         </label>
         <textarea
           id="cf-message"
           name="message"
           rows={4}
-          placeholder="Opisz krótko, co chcesz zrealizować…"
+          placeholder={t.messagePlaceholder}
           defaultValue={v.message}
         />
       </div>
 
       {/* Honeypot — hidden from people, catches bots */}
       <div className="sr-only" aria-hidden="true">
-        <label htmlFor="cf-website">Strona www</label>
+        <label htmlFor="cf-website">{t.honeypot}</label>
         <input id="cf-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
@@ -131,8 +128,7 @@ export default function ContactForm() {
         <label className="contact__check contact__consent">
           <input type="checkbox" name="consent" required />
           <span>
-            Wyrażam zgodę na przetwarzanie danych w celu odpowiedzi na wiadomość.{" "}
-            <span className="note">[Klauzula RODO]</span>
+            {t.consent} <span className="note">{t.consentNote}</span>
           </span>
         </label>
         {e.consent && <p className="contact__error">{e.consent}</p>}
@@ -145,7 +141,7 @@ export default function ContactForm() {
       )}
 
       <button type="submit" className="btn" disabled={pending}>
-        {pending ? "Wysyłanie…" : "Wyślij wiadomość"}
+        {pending ? t.sending : t.submit}
       </button>
     </form>
   );

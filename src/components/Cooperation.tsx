@@ -1,42 +1,18 @@
 import Image from "next/image";
+import type { Dictionary } from "@/i18n";
 import { images } from "@/lib/images";
 import "./Cooperation.css";
 
-const paths = [
-  {
-    name: "A. JST i instytucje publiczne",
-    sub: "wdrożenia w jednostkach",
-    together: "Wdrożenia w jednostkach, projekty edukacyjne i ekologiczne, partnerstwa lokalne",
-    funding: "Środki publiczne i granty",
-    support: "Koncepcja i budżet projektu",
-    cta: "Porozmawiajmy o wdrożeniu",
-  },
-  {
-    name: "B. Biznes",
-    sub: "finansowanie wdrożeń",
-    together: "Finansowanie wdrożeń w placówkach, projekty CSR i inicjatywy ESG, partnerstwa społeczne",
-    funding: "Budżet CSR, sponsoring wyposażenia",
-    support: "Wolontariat pracowniczy, dokumentacja działań",
-    cta: "Zostań partnerem PION.ier",
-  },
-  {
-    name: "C. Placówki i organizacje",
-    sub: "korzystanie z PION.ier",
-    together: "Zakup lub wdrożenie systemu, dopasowanie rozwiązania, materiały edukacyjne",
-    funding: "Budżet własny lub partner finansujący",
-    support: "Wsparcie wdrożeniowe, szkolenia i warsztaty w uzgodnionym zakresie",
-    cta: "Zrealizujmy wspólnie projekt",
-  },
-];
-
-export default function Cooperation() {
+export default function Cooperation({ t }: { t: Dictionary }) {
+  const c = t.cooperation;
+  const paths = c.paths;
   return (
-    <section className="coop" id="wspolpraca">
+    <section className="coop" id={t.ids.cooperation}>
       <div className="coop__band">
         <div className="coop__band-inner container">
-          <span className="eyebrow">Współpraca</span>
+          <span className="eyebrow">{c.eyebrow}</span>
           <h2 className="title">
-            <span>Zrealizujmy wspólnie projekt</span>
+            <span>{c.title}</span>
           </h2>
           <Image
             className="coop__decor"
@@ -53,18 +29,16 @@ export default function Cooperation() {
       <div className="coop__body">
         <div className="container">
           <div className="coop__intro">
-            <p className="lead">
-              Zakres współpracy dopasowujemy do potrzeb instytucji, jej możliwości organizacyjnych i budżetu – od
-              jednego stanowiska po program w wielu placówkach.
-            </p>
-            <p className="lead">
-              Wybierz ścieżkę, która pasuje do Twojej organizacji. Każdą zaczynamy od rozmowy.
-            </p>
+            {c.intro.map((p) => (
+              <p key={p} className="lead">
+                {p}
+              </p>
+            ))}
           </div>
 
           <div className="coop__table-wrap">
             <table className="coop__table">
-              <caption className="sr-only">Ścieżki współpracy z PION.ier</caption>
+              <caption className="sr-only">{c.caption}</caption>
               <thead>
                 <tr>
                   <td />
@@ -78,7 +52,7 @@ export default function Cooperation() {
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">Co możemy zrobić razem</th>
+                  <th scope="row">{c.rowTogether}</th>
                   {paths.map((p) => (
                     <td key={p.name} data-label={p.name}>
                       {p.together}
@@ -86,7 +60,7 @@ export default function Cooperation() {
                   ))}
                 </tr>
                 <tr className="coop__row--tint">
-                  <th scope="row">Finansowanie</th>
+                  <th scope="row">{c.rowFunding}</th>
                   {paths.map((p) => (
                     <td key={p.name} data-label={p.name}>
                       {p.funding}
@@ -94,7 +68,7 @@ export default function Cooperation() {
                   ))}
                 </tr>
                 <tr>
-                  <th scope="row">Wsparcie</th>
+                  <th scope="row">{c.rowSupport}</th>
                   {paths.map((p) => (
                     <td key={p.name} data-label={p.name}>
                       {p.support}
@@ -105,7 +79,7 @@ export default function Cooperation() {
                   <td />
                   {paths.map((p) => (
                     <td key={p.name} data-label={p.name}>
-                      <a href="#kontakt" className="btn btn--sm">
+                      <a href={`#${t.ids.contact}`} className="btn btn--sm">
                         {p.cta}
                       </a>
                     </td>
@@ -117,13 +91,13 @@ export default function Cooperation() {
 
           <div className="coop__cards">
             <div className="coop__card coop__card--green">
-              <span className="eyebrow eyebrow--lime">Rekomendujemy</span>
-              <p>Elementy systemu można wdrażać razem lub niezależnie – zaczynając od jednego stanowiska.</p>
+              <span className="eyebrow eyebrow--lime">{c.recommendEyebrow}</span>
+              <p>{c.recommendText}</p>
             </div>
             <div className="coop__card coop__card--pale">
-              <span className="eyebrow">Modele i koszty wdrożeń</span>
+              <span className="eyebrow">{c.costsEyebrow}</span>
               <p>
-                <span className="note">[Do uzupełnienia – Moduł JST]</span>
+                <span className="note">{c.costsNote}</span>
               </p>
             </div>
           </div>

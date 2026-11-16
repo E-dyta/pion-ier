@@ -1,55 +1,41 @@
 import Image from "next/image";
+import type { Dictionary } from "@/i18n";
 import { covers, images } from "@/lib/images";
 import "./Materials.css";
 
-const lessons = [
-  "Przyszłość produkcji żywności – czy tradycyjne rolnictwo wystarczy?",
-  "Hydroponika – jak działa uprawa roślin bez gleby?",
-  "Uprawy współrzędne w systemach hydroponicznych",
-  "Smart farming i IoT – jak dane pomagają zarządzać uprawą?",
-];
-
-const pack = [
-  { value: "3", text: "scenariusze eksperymentów: pożywka, światło, napowietrzanie" },
-  { value: "7", text: "animowanych instrukcji montażu i uprawy" },
-  { value: "QR", text: "materiały połączone i dostępne online" },
-  { value: "CC BY 4.0", text: "otwarta licencja – materiały można udostępniać" },
-];
-
+/** Same order as `materials.galleryCaptions` in the dictionaries. */
 const gallery = [
-  { image: images.galleryCuttings, caption: "Przygotowanie sadzonek", wide: true },
-  { image: images.galleryBaskets, caption: "Rośliny w koszyczkach", wide: false },
-  { image: images.galleryMeasurements, caption: "Pomiary pożywki", wide: false },
-  { image: images.galleryRoots, caption: "Obserwacja systemu korzeniowego", wide: true },
-];
+  { image: images.galleryCuttings, alt: "galleryCuttings", wide: true },
+  { image: images.galleryBaskets, alt: "galleryBaskets", wide: false },
+  { image: images.galleryMeasurements, alt: "galleryMeasurements", wide: false },
+  { image: images.galleryRoots, alt: "galleryRoots", wide: true },
+] as const;
 
-export default function Materials() {
+export default function Materials({ t }: { t: Dictionary }) {
+  const c = t.materials;
   return (
-    <section className="materials section section--cream" id="materialy">
+    <section className="materials section section--cream" id={t.ids.materials}>
       <div className="container">
-        <span className="eyebrow">Edukacja i materiały</span>
+        <span className="eyebrow">{c.eyebrow}</span>
         <h2 className="title">
-          <span>Sprzęt to dopiero początek</span>
+          <span>{c.title}</span>
         </h2>
-        <p className="lead materials__intro">
-          Kluczowym elementem PION.ier jest komplet podręczników, scenariuszy, instrukcji i narzędzi. Uczniowie
-          zaczynają od Modułu wiedzy, nauczyciele od Modułu operacyjnego i edukacyjnego.
-        </p>
+        <p className="lead materials__intro">{c.intro}</p>
 
         <ul className="materials__covers">
-          {covers.map((cover) => (
+          {covers.map((cover, i) => (
             <li key={cover.src}>
               <Image
                 className="materials__cover"
                 src={cover.src}
-                alt={cover.alt}
+                alt={c.covers[i].alt}
                 width={cover.width}
                 height={cover.height}
                 sizes="(max-width: 767px) 45vw, 150px"
               />
               <p className="materials__cover-text">
-                <strong>{cover.audience}</strong>
-                {cover.desc}
+                <strong>{c.covers[i].audience}</strong>
+                {c.covers[i].desc}
               </p>
             </li>
           ))}
@@ -57,22 +43,22 @@ export default function Materials() {
 
         <div className="materials__columns">
           <div>
-            <h3 className="materials__subtitle">Przykładowe scenariusze lekcji</h3>
+            <h3 className="materials__subtitle">{c.lessonsTitle}</h3>
             <ol className="materials__lessons">
-              {lessons.map((lesson, i) => (
+              {c.lessons.map((lesson, i) => (
                 <li key={lesson}>
                   <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                   {lesson}
                 </li>
               ))}
             </ol>
-            <p className="materials__more">oraz 6 kolejnych scenariuszy w Module edukacyjnym</p>
+            <p className="materials__more">{c.lessonsMore}</p>
           </div>
 
           <div>
-            <h3 className="materials__subtitle">W pakiecie</h3>
+            <h3 className="materials__subtitle">{c.packTitle}</h3>
             <ul className="materials__pack">
-              {pack.map((item) => (
+              {c.pack.map((item) => (
                 <li key={item.value}>
                   <strong>{item.value}</strong>
                   {item.text}
@@ -83,17 +69,17 @@ export default function Materials() {
         </div>
 
         <div className="materials__gallery">
-          {gallery.map((g) => (
+          {gallery.map((g, i) => (
             <figure key={g.image.src} data-wide={g.wide}>
               <Image
                 className="figure__img"
                 src={g.image.src}
-                alt={g.image.alt}
+                alt={t.alt[g.alt]}
                 width={g.image.width}
                 height={g.image.height}
                 sizes="(max-width: 767px) 50vw, 300px"
               />
-              <figcaption className="figure__caption">{g.caption}</figcaption>
+              <figcaption className="figure__caption">{c.galleryCaptions[i]}</figcaption>
             </figure>
           ))}
         </div>
