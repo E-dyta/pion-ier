@@ -1,36 +1,30 @@
 import Image from "next/image";
+import type { Dictionary } from "@/i18n";
 import { images } from "@/lib/images";
 import "./Hero.css";
 
-export default function Hero() {
+export default function Hero({ t }: { t: Dictionary }) {
+  const c = t.hero;
   return (
-    <section className="hero" id="top">
+    <section className="hero" id={t.ids.top}>
       <div className="hero__inner container">
         <div className="hero__main">
-          <span className="eyebrow">Seria PION.ier · Innowacja społeczno-edukacyjna</span>
-          <h1 className="hero__title">
-            Edukacja ekologiczna, którą można zobaczyć, zmierzyć i wyhodować
-          </h1>
-          <p className="hero__lead">
-            PION.ier to mobilne mikrolaboratorium hydroponiczne z kompletem materiałów edukacyjnych. Wdrażamy je w
-            szkołach, instytucjach i społecznościach lokalnych – razem z samorządami i partnerami biznesowymi.
-          </p>
+          <span className="eyebrow">{c.eyebrow}</span>
+          <h1 className="hero__title">{c.title}</h1>
+          <p className="hero__lead">{c.lead}</p>
           <div className="hero__actions">
-            <a href="#kontakt" className="btn">
-              Nawiąż współpracę
+            <a href={`#${t.ids.contact}`} className="btn">
+              {c.primary}
             </a>
-            <a href="#rozwiazanie" className="link">
-              Poznaj rozwiązanie
+            <a href={`#${t.ids.solution}`} className="link">
+              {c.secondary}
             </a>
           </div>
         </div>
 
         <aside className="hero__aside">
-          <h2 className="hero__aside-title">Sprzęt i materiały w jednym</h2>
-          <p className="hero__aside-text">
-            Wieża hydroponiczna, oświetlenie, namiot uprawowy oraz 6 modułów: od wiedzy i scenariuszy lekcji po
-            instrukcje montażu.
-          </p>
+          <h2 className="hero__aside-title">{c.asideTitle}</h2>
+          <p className="hero__aside-text">{c.asideText}</p>
         </aside>
       </div>
 
@@ -51,7 +45,7 @@ export default function Hero() {
           <div className="hero__tower">
             <Image
               src={images.heroTower.src}
-              alt={images.heroTower.alt}
+              alt={t.alt.heroTower}
               width={images.heroTower.width}
               height={images.heroTower.height}
               sizes="(max-width: 767px) 60vw, 20vw"
@@ -62,25 +56,25 @@ export default function Hero() {
             <Image
               className="figure__img"
               src={images.heroLabTent.src}
-              alt={images.heroLabTent.alt}
+              alt={t.alt.heroLabTent}
               width={images.heroLabTent.width}
               height={images.heroLabTent.height}
               sizes="(max-width: 767px) 100vw, 25vw"
               priority
             />
-            <figcaption className="figure__caption">Mikrolaboratorium PION.ier w szkole</figcaption>
+            <figcaption className="figure__caption">{c.captionLab}</figcaption>
           </figure>
           <figure className="hero__figure">
             <Image
               className="figure__img"
               src={images.heroClassroom.src}
-              alt={images.heroClassroom.alt}
+              alt={t.alt.heroClassroom}
               width={images.heroClassroom.width}
               height={images.heroClassroom.height}
               sizes="(max-width: 767px) 100vw, 25vw"
               priority
             />
-            <figcaption className="figure__caption">Stanowisko mieści się w zwykłej sali lekcyjnej</figcaption>
+            <figcaption className="figure__caption">{c.captionClassroom}</figcaption>
           </figure>
         </div>
       </div>

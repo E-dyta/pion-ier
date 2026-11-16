@@ -1,25 +1,5 @@
+import type { Dictionary } from "@/i18n";
 import "./Results.css";
-
-const stats = [
-  { value: "25", text: "miejsc na rośliny w każdej wieży", source: "Moduł techniczny" },
-  { value: "6", text: "modułów merytorycznych", source: "Przewodnik" },
-  { value: "10", text: "scenariuszy lekcji z kartami pracy", source: "Moduł edukacyjny" },
-  { value: "3", text: "scenariusze eksperymentów", source: "Moduł badawczy" },
-];
-
-const research = [
-  ["Przebadane podmioty", "[Liczba – do uzupełnienia]"],
-  ["Typy instytucji", "[Do uzupełnienia]"],
-  ["Zidentyfikowane potrzeby", "[Do uzupełnienia]"],
-  ["Bariery", "[Do uzupełnienia]"],
-];
-
-const testing = [
-  ["Placówki testujące", "[Liczba – po testach]"],
-  ["Edukatorzy", "[Liczba – po testach]"],
-  ["Ocena użytkowników", "[Wynik – do potwierdzenia]"],
-  ["Zmiany po testach", "[Do uzupełnienia]"],
-];
 
 function DataList({ rows }: { rows: string[][] }) {
   return (
@@ -36,26 +16,24 @@ function DataList({ rows }: { rows: string[][] }) {
   );
 }
 
-export default function Results() {
+export default function Results({ t }: { t: Dictionary }) {
+  const c = t.results;
   return (
-    <section className="results" id="rezultaty">
+    <section className="results" id={t.ids.results}>
       <div className="results__band">
         <div className="container">
           <div className="split-head">
             <div>
-              <span className="eyebrow">Badania i rezultaty</span>
+              <span className="eyebrow">{c.eyebrow}</span>
               <h2 className="title">
-                <span>PION.ier w liczbach</span>
+                <span>{c.title}</span>
               </h2>
             </div>
-            <p className="lead split-head__intro">
-              Liczby pochodzą z dokumentacji projektu. Wyniki badania rynku i testów uzupełnimy po zakończeniu
-              pilotażu.
-            </p>
+            <p className="lead split-head__intro">{c.intro}</p>
           </div>
 
           <ul className="results__stats">
-            {stats.map((s) => (
+            {c.stats.map((s) => (
               <li key={s.source}>
                 <strong>{s.value}</strong>
                 <p>{s.text}</p>
@@ -69,20 +47,17 @@ export default function Results() {
       <div className="results__body">
         <div className="results__columns container">
           <div>
-            <h3 className="results__subtitle">Badanie rynku</h3>
-            <p className="results__sub">Zakres analizy, potrzeby i bariery</p>
-            <DataList rows={research} />
+            <h3 className="results__subtitle">{c.researchTitle}</h3>
+            <p className="results__sub">{c.researchSub}</p>
+            <DataList rows={c.research} />
           </div>
           <div>
-            <h3 className="results__subtitle">Testowanie</h3>
-            <p className="results__sub">W toku – wyniki po zakończeniu testów</p>
-            <DataList rows={testing} />
+            <h3 className="results__subtitle">{c.testingTitle}</h3>
+            <p className="results__sub">{c.testingSub}</p>
+            <DataList rows={c.testing} />
             <div className="results__card">
-              <span className="eyebrow">Z testowania prototypu</span>
-              <p>
-                Przy wysokich systemach wertykalnych stosujemy krótkie mocowanie lamp LED bezpośrednio do konstrukcji
-                dachu namiotu.
-              </p>
+              <span className="eyebrow">{c.cardEyebrow}</span>
+              <p>{c.cardText}</p>
             </div>
           </div>
         </div>

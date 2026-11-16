@@ -1,14 +1,16 @@
+import type { Dictionary } from "@/i18n";
 import "./Team.css";
 
 const people = ["Edyta Mebratu", "Aleksandra Traczuk", "Katarzyna Cichecka"];
 
-export default function Team() {
+export default function Team({ t }: { t: Dictionary }) {
+  const c = t.team;
   return (
-    <section className="team section section--white" id="zespol">
+    <section className="team section section--white" id={t.ids.team}>
       <div className="container">
-        <span className="eyebrow">Zespół i partnerzy</span>
+        <span className="eyebrow">{c.eyebrow}</span>
         <h2 className="title">
-          <span>Ludzie i instytucje za PION.ier</span>
+          <span>{c.title}</span>
         </h2>
 
         <ul className="team__people">
@@ -16,42 +18,30 @@ export default function Team() {
             <li key={name}>
               {/* TODO: replace with team-{name}.png once photos are delivered */}
               <div className="team__photo">
-                <span className="note">[Zdjęcie lub obrys]</span>
+                <span className="note">{c.photoNote}</span>
               </div>
               <h3 className="team__name">{name}</h3>
-              <p className="team__role">współautorka modułów PION.ier</p>
+              <p className="team__role">{c.role}</p>
             </li>
           ))}
           <li>
             <div className="team__photo team__photo--empty" aria-hidden="true">
               +
             </div>
-            <h3 className="team__name team__name--muted">Kolejna osoba</h3>
+            <h3 className="team__name team__name--muted">{c.nextPerson}</h3>
             <p className="team__role">
-              <span className="note">[Do uzupełnienia]</span>
+              <span className="note">{c.todo}</span>
             </p>
           </li>
         </ul>
 
         <dl className="team__partners">
-          <div>
-            <dt className="eyebrow eyebrow--muted">Inkubator</dt>
-            <dd>
-              <strong>Greenowacje</strong> – generator pomysłów dla „zielonych” innowacji
-            </dd>
-          </div>
-          <div>
-            <dt className="eyebrow eyebrow--muted">Wsparcie merytoryczne</dt>
-            <dd>
-              <strong>Uniwersytet Rolniczy w Krakowie</strong> – Moduł badawczy
-            </dd>
-          </div>
-          <div>
-            <dt className="eyebrow eyebrow--muted">Partnerzy</dt>
-            <dd>
-              <span className="note">[Partnerzy – do uzupełnienia]</span>
-            </dd>
-          </div>
+          {c.partners.map((p) => (
+            <div key={p.label}>
+              <dt className="eyebrow eyebrow--muted">{p.label}</dt>
+              <dd>{p.value}</dd>
+            </div>
+          ))}
         </dl>
       </div>
     </section>

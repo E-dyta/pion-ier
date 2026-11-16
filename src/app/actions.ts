@@ -1,5 +1,7 @@
 "use server";
 
+import { getDictionary } from "@/i18n";
+
 export type ContactState = {
   status: "idle" | "success" | "error";
   message?: string;
@@ -7,6 +9,7 @@ export type ContactState = {
   values?: Record<string, string>;
 };
 
+/** Labels used in the notification e-mail (always Polish — it goes to the team). */
 const WHO: Record<string, string> = {
   szkola: "Szkoła lub placówka",
   jst: "JST lub instytucja publiczna",
@@ -24,6 +27,8 @@ const escapeHtml = (s: string) =>
  */
 export async function sendContact(_prev: ContactState, formData: FormData): Promise<ContactState> {
   const get = (key: string) => String(formData.get(key) ?? "").trim();
+  const lang = getDictionary(get("lang")).lang;
+  const m = getDictionary(lang).form.server;
   const values = {
     who: get("who"),
     name: get("name"),
@@ -33,17 +38,17 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
   };
 
   // Honeypot: real users never fill this hidden field.
-  if (get("website")) return { status: "success", message: "Dziękujemy! Wiadomość została wysłana." };
+  if (get("website")) return { status: "success", message: m.sent };
 
   const errors: ContactState["errors"] = {};
-  if (!WHO[values.who]) errors.who = "Wybierz, kogo reprezentujesz.";
-  if (values.name.length < 2) errors.name = "Podaj imię i nazwisko.";
-  if (values.institution.length < 2) errors.institution = "Podaj nazwę instytucji.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = "Podaj poprawny adres e-mail.";
-  if (formData.get("consent") !== "on") errors.consent = "Zgoda jest wymagana, abyśmy mogli odpowiedzieć.";
+  if (!WHO[values.who]) errors.who = m.errWho;
+  if (values.name.length < 2) errors.name = m.errName;
+  if (values.institution.length < 2) errors.institution = m.errInstitution;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = m.errEmail;
+  if (formData.get("consent") !== "on") errors.consent = m.errConsent;
 
   if (Object.keys(errors).length > 0) {
-    return { status: "error", message: "Sprawdź zaznaczone pola i spróbuj ponownie.", errors, values };
+    return { status: "error", message: m.invalid, errors, values };
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -52,7 +57,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     console.error("Contact form: RESEND_API_KEY or CONTACT_TO_EMAIL is not set.");
     return {
       status: "error",
-      message: "Formularz nie jest jeszcze skonfigurowany. Spróbuj ponownie później.",
+      message: m.notConfigured,
       values,
     };
   }
@@ -63,6 +68,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     ["Instytucja", values.institution],
     ["E-mail", values.email],
     ["Wiadomość", values.message || "—"],
+    ["Język strony", lang.toUpperCase()],
   ];
 
   try {
@@ -85,10 +91,10 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     console.error("Contact form: sending failed.", err);
     return {
       status: "error",
-      message: "Nie udało się wysłać wiadomości. Spróbuj ponownie za chwilę.",
+      message: m.failed,
       values,
     };
   }
 
-  return { status: "success", message: "Dziękujemy! Odpowiemy z propozycją pierwszego kroku." };
+  return { status: "success", message: m.success };
 }

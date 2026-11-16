@@ -1,37 +1,40 @@
 import Image from "next/image";
+import type { Dictionary } from "@/i18n";
 import { images } from "@/lib/images";
 import "./Footer.css";
 
-const columns = [
-  {
-    title: "Projekt",
-    links: [
-      { href: "#o-projekcie", label: "O projekcie" },
-      { href: "#rozwiazanie", label: "Rozwiązanie" },
-      { href: "#materialy", label: "Edukacja i materiały" },
-      { href: "#rezultaty", label: "Rezultaty" },
-    ],
-  },
-  {
-    title: "Współpraca",
-    links: [
-      { href: "#zastosowania", label: "Dla szkół i placówek" },
-      { href: "#wspolpraca", label: "Dla JST" },
-      { href: "#wspolpraca", label: "Dla biznesu" },
-      { href: "#kontakt", label: "Kontakt" },
-    ],
-  },
-  {
-    title: "Informacje",
-    links: [
-      // TODO: link to the real pages once the texts are delivered
-      { href: "#", label: "Polityka prywatności" },
-      { href: "#", label: "Deklaracja dostępności" },
-    ],
-  },
-];
+export default function Footer({ t }: { t: Dictionary }) {
+  const c = t.footer;
+  const { ids } = t;
+  const columns = [
+    {
+      title: c.project,
+      links: [
+        { href: `#${ids.about}`, label: c.about },
+        { href: `#${ids.solution}`, label: c.solution },
+        { href: `#${ids.materials}`, label: c.materials },
+        { href: `#${ids.results}`, label: c.results },
+      ],
+    },
+    {
+      title: c.cooperation,
+      links: [
+        { href: `#${ids.audience}`, label: c.forSchools },
+        { href: `#${ids.cooperation}`, label: c.forGovernment },
+        { href: `#${ids.cooperation}`, label: c.forBusiness },
+        { href: `#${ids.contact}`, label: c.contact },
+      ],
+    },
+    {
+      title: c.info,
+      links: [
+        // TODO: link to the real pages once the texts are delivered
+        { href: "#", label: c.privacy },
+        { href: "#", label: c.accessibility },
+      ],
+    },
+  ];
 
-export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer__main">
@@ -39,11 +42,11 @@ export default function Footer() {
           <div className="footer__brand">
             <Image
               src={images.logoLight.src}
-              alt={images.logoLight.alt}
+              alt="PION.ier"
               width={images.logoLight.width}
               height={images.logoLight.height}
             />
-            <p>Innowacja społeczno-edukacyjna oparta na hydroponice pionowej. Materiały na licencji CC BY 4.0.</p>
+            <p>{c.tagline}</p>
           </div>
 
           {columns.map((col) => (
@@ -66,41 +69,25 @@ export default function Footer() {
           <div className="footer__logos">
             <Image
               src={images.fundingLogos.src}
-              alt={images.fundingLogos.alt}
+              alt={t.alt.fundingLogos}
               width={images.fundingLogos.width}
               height={images.fundingLogos.height}
             />
-            <span className="note">[Zestawienie znaków w wersji pełnokolorowej – od operatora]</span>
+            <span className="note">{c.logosNote}</span>
           </div>
 
           <dl className="footer__project">
-            <div>
-              <dt className="eyebrow">Projekt dofinansowany ze środków UE</dt>
-              <dd>Innowacja powstała w inkubatorze zielonych innowacji Greenowacje. #FunduszeUE</dd>
-            </div>
-            <div>
-              <dt className="eyebrow">Tytuł i cel projektu</dt>
-              <dd>
-                <span className="note">[Do uzupełnienia]</span>
-              </dd>
-            </div>
-            <div>
-              <dt className="eyebrow">Wartość projektu</dt>
-              <dd>
-                <span className="note">[Kwota]</span>
-              </dd>
-            </div>
-            <div>
-              <dt className="eyebrow">Wkład Funduszy Europejskich</dt>
-              <dd>
-                <span className="note">[Kwota]</span>
-              </dd>
-            </div>
+            {c.funding.map((item) => (
+              <div key={item.label}>
+                <dt className="eyebrow">{item.label}</dt>
+                <dd>{item.note ? <span className="note">{item.value}</span> : item.value}</dd>
+              </div>
+            ))}
           </dl>
 
           <div className="footer__bottom">
             <p>© PION.ier</p>
-            <span className="note">[Dane organizacji]</span>
+            <span className="note">{c.orgNote}</span>
           </div>
         </div>
       </div>
