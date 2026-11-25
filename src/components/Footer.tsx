@@ -73,7 +73,6 @@ export default function Footer({ t }: { t: Dictionary }) {
               width={images.fundingLogos.width}
               height={images.fundingLogos.height}
             />
-            <span className="note">{c.logosNote}</span>
           </div>
 
           <dl className="footer__project">
@@ -87,7 +86,6 @@ export default function Footer({ t }: { t: Dictionary }) {
 
           <div className="footer__bottom">
             <p>© PION.ier</p>
-            <span className="note">{c.orgNote}</span>
           </div>
         </div>
       </div>

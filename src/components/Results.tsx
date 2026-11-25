@@ -1,18 +1,16 @@
 import type { Dictionary } from "@/i18n";
 import "./Results.css";
 
-function DataList({ rows }: { rows: string[][] }) {
+function StatRow({ stats }: { stats: { value: string; text: string }[] }) {
   return (
-    <dl className="results__data">
-      {rows.map(([label, value]) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd>
-            <span className="note">{value}</span>
-          </dd>
-        </div>
+    <ul className="results__stats">
+      {stats.map((s) => (
+        <li key={s.text}>
+          <strong>{s.value}</strong>
+          <p>{s.text}</p>
+        </li>
       ))}
-    </dl>
+    </ul>
   );
 }
 
@@ -32,34 +30,8 @@ export default function Results({ t }: { t: Dictionary }) {
             <p className="lead split-head__intro">{c.intro}</p>
           </div>
 
-          <ul className="results__stats">
-            {c.stats.map((s) => (
-              <li key={s.source}>
-                <strong>{s.value}</strong>
-                <p>{s.text}</p>
-                <span className="eyebrow eyebrow--muted">{s.source}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className="results__body">
-        <div className="results__columns container">
-          <div>
-            <h3 className="results__subtitle">{c.researchTitle}</h3>
-            <p className="results__sub">{c.researchSub}</p>
-            <DataList rows={c.research} />
-          </div>
-          <div>
-            <h3 className="results__subtitle">{c.testingTitle}</h3>
-            <p className="results__sub">{c.testingSub}</p>
-            <DataList rows={c.testing} />
-            <div className="results__card">
-              <span className="eyebrow">{c.cardEyebrow}</span>
-              <p>{c.cardText}</p>
-            </div>
-          </div>
+          <StatRow stats={c.stats} />
+          <StatRow stats={c.statsPilot} />
         </div>
       </div>
     </section>

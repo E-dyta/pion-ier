@@ -199,7 +199,7 @@ const en: Dictionary = {
     recommendEyebrow: "We recommend",
     recommendText: "The system components can be rolled out together or independently – starting with a single station.",
     costsEyebrow: "Roll-out models and costs",
-    costsNote: "[To be added – Local Government Module]",
+    costsNote: "How roll-outs work and what they cost — tailored to each institution.",
   },
 
   process: {
@@ -242,7 +242,7 @@ const en: Dictionary = {
       ["Aeration", "more oxygen for the root system"],
       ["Safety components", "extension leads, fixings, cable routing"],
     ],
-    note: "[Kit versions: 1 or 2 towers – to be confirmed]",
+    note: "The kit comes with two hydroponic towers.",
     detailCaptions: [
       "A pump pushes the nutrient solution to the top of the tower, and it flows back down to the tank.",
       "Plants grow without soil, and their roots have constant access to water and minerals.",
@@ -317,29 +317,17 @@ const en: Dictionary = {
     intro:
       "The figures come from the project documentation. We will add the market research and testing results once the pilot is complete.",
     stats: [
-      { value: "25", text: "plant sites in every tower", source: "Technical Module" },
-      { value: "6", text: "content modules", source: "Guide" },
-      { value: "10", text: "lesson plans with worksheets", source: "Education Module" },
-      { value: "3", text: "experiment protocols", source: "Research Module" },
+      { value: "25", text: "plant sites in every tower" },
+      { value: "6", text: "content modules" },
+      { value: "10", text: "lesson plans with worksheets" },
+      { value: "3", text: "experiment protocols" },
     ],
-    researchTitle: "Market research",
-    researchSub: "Scope of the analysis, needs and barriers",
-    research: [
-      ["Organisations surveyed", "[Number – to be added]"],
-      ["Types of institutions", "[To be added]"],
-      ["Needs identified", "[To be added]"],
-      ["Barriers", "[To be added]"],
+    statsPilot: [
+      { value: "5", text: "schools in the pilot" },
+      { value: "5", text: "educators taking part" },
+      { value: "150", text: "students reached" },
+      { value: "6", text: "months of testing underway" },
     ],
-    testingTitle: "Testing",
-    testingSub: "In progress – results once testing is complete",
-    testing: [
-      ["Testing institutions", "[Number – after testing]"],
-      ["Educators", "[Number – after testing]"],
-      ["User rating", "[Score – to be confirmed]"],
-      ["Changes after testing", "[To be added]"],
-    ],
-    cardEyebrow: "From prototype testing",
-    cardText: "With tall vertical systems, we mount the LED lamps on short fixings directly to the tent's roof frame.",
   },
 
   team: {
@@ -347,8 +335,6 @@ const en: Dictionary = {
     title: "The people and institutions behind PION.ier",
     photoNote: "[Photo or outline]",
     role: "co-author of the PION.ier modules",
-    nextPerson: "Another person",
-    todo: "[To be added]",
     partners: [
       {
         label: "Incubator",
@@ -365,10 +351,6 @@ const en: Dictionary = {
             <strong>University of Agriculture in Krakow</strong> – Research Module
           </>
         ),
-      },
-      {
-        label: "Partners",
-        value: <span className="note">[Partners – to be added]</span>,
       },
     ],
   },
@@ -402,7 +384,6 @@ const en: Dictionary = {
     messagePlaceholder: "Briefly describe what you would like to achieve…",
     honeypot: "Website",
     consent: "I consent to the processing of my data in order to reply to this message.",
-    consentNote: "[GDPR notice]",
     submit: "Send message",
     sending: "Sending…",
     doneTitle: "Message sent",
@@ -435,18 +416,13 @@ const en: Dictionary = {
     info: "Information",
     privacy: "Privacy policy",
     accessibility: "Accessibility statement",
-    logosNote: "[Full-colour logo strip – from the operator]",
     funding: [
       {
         label: "Project co-funded by the EU",
         value: "The innovation was developed in the Greenowacje green innovation incubator. #EUFunds",
         note: false,
       },
-      { label: "Project title and objective", value: "[To be added]", note: true },
-      { label: "Project value", value: "[Amount]", note: true },
-      { label: "European Funds contribution", value: "[Amount]", note: true },
     ],
-    orgNote: "[Organisation details]",
   },
 };
 

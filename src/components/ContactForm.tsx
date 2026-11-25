@@ -127,9 +127,7 @@ export default function ContactForm({ lang, t }: { lang: Locale; t: Dictionary["
       <div>
         <label className="contact__check contact__consent">
           <input type="checkbox" name="consent" required />
-          <span>
-            {t.consent} <span className="note">{t.consentNote}</span>
-          </span>
+          <span>{t.consent}</span>
         </label>
         {e.consent && <p className="contact__error">{e.consent}</p>}
       </div>
