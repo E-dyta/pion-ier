@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Dictionary } from "@/i18n";
+import { routes, subpagePath, type Dictionary } from "@/i18n";
 import { images } from "@/lib/images";
 import "./About.css";
 
@@ -24,6 +24,12 @@ export default function About({ t }: { t: Dictionary }) {
             <blockquote className="about__quote">
               <p>{c.quote}</p>
             </blockquote>
+
+            <p className="about__cta">
+              <a href={subpagePath(t.lang, routes.about)} className="btn">
+                {c.cta}
+              </a>
+            </p>
           </div>
 
           <div className="about__art">

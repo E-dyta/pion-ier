@@ -1,10 +1,11 @@
 import Image from "next/image";
-import type { Dictionary } from "@/i18n";
+import { routes, subpagePath, type Dictionary } from "@/i18n";
 import { images } from "@/lib/images";
 import "./Process.css";
 
 export default function Process({ t }: { t: Dictionary }) {
   const c = t.process;
+  const bannerRoutes = [routes.offer, routes.cooperation];
   return (
     <section className="process section section--white">
       <div className="container">
@@ -35,6 +36,19 @@ export default function Process({ t }: { t: Dictionary }) {
             height={images.processTower.height}
             sizes="180px"
           />
+        </div>
+
+        <div className="process__banners">
+          {c.banners.map((b, i) => (
+            <a key={b.title} className="process__banner" href={subpagePath(t.lang, bannerRoutes[i])}>
+              <span className="eyebrow eyebrow--lime">{b.eyebrow}</span>
+              <h3 className="process__banner-title">{b.title}</h3>
+              <p className="process__banner-text">{b.text}</p>
+              <span className="process__banner-cta" aria-hidden="true">
+                {b.cta} →
+              </span>
+            </a>
+          ))}
         </div>
       </div>
     </section>

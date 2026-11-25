@@ -1,14 +1,7 @@
 import Image from "next/image";
-import type { Dictionary } from "@/i18n";
+import { routes, subpagePath, type Dictionary } from "@/i18n";
 import { images } from "@/lib/images";
 import "./Solution.css";
-
-/** Same order as `solution.detailCaptions` in the dictionaries. */
-const details = [
-  { image: images.solutionDiagram, alt: "solutionDiagram" },
-  { image: images.solutionPlants, alt: "solutionPlants" },
-  { image: images.solutionCorridor, alt: "solutionCorridor" },
-] as const;
 
 export default function Solution({ t }: { t: Dictionary }) {
   const c = t.solution;
@@ -35,47 +28,23 @@ export default function Solution({ t }: { t: Dictionary }) {
             </h2>
             <p className="solution__lead">{c.lead}</p>
 
-            <table className="solution__table">
-              <thead>
-                <tr>
-                  <th scope="col" className="eyebrow eyebrow--lime">
-                    {c.colElement}
-                  </th>
-                  <th scope="col" className="eyebrow eyebrow--lime">
-                    {c.colFunction}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {c.elements.map(([name, fn]) => (
-                  <tr key={name}>
-                    <th scope="row">{name}</th>
-                    <td>{fn}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <figure className="solution__inline-photo">
+              <Image
+                className="figure__img"
+                src={images.solutionPlants.src}
+                alt={t.alt.solutionPlants}
+                width={images.solutionPlants.width}
+                height={images.solutionPlants.height}
+                sizes="(max-width: 991px) 100vw, 33vw"
+              />
+            </figure>
 
-            <p className="solution__note">
-              <span className="note">{c.note}</span>
+            <p className="solution__cta">
+              <a href={subpagePath(t.lang, routes.solution)} className="btn solution__btn">
+                {c.cta}
+              </a>
             </p>
           </div>
-        </div>
-
-        <div className="solution__details">
-          {details.map((d, i) => (
-            <figure key={d.image.src}>
-              <Image
-                className="figure__img solution__detail-img"
-                src={d.image.src}
-                alt={t.alt[d.alt]}
-                width={d.image.width}
-                height={d.image.height}
-                sizes="(max-width: 767px) 100vw, 25vw"
-              />
-              <figcaption className="figure__caption">{c.detailCaptions[i]}</figcaption>
-            </figure>
-          ))}
         </div>
       </div>
     </section>

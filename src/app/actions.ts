@@ -98,3 +98,72 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
 
   return { status: "success", message: m.success };
 }
+
+/* ========================================================================== */
+/* E-book request (materials subpages) — collects an e-mail; the automated     */
+/* delivery of the chosen e-book is wired up later.                            */
+/* ========================================================================== */
+
+export type EbookState = {
+  status: "idle" | "success" | "error";
+  message?: string;
+  errors?: Partial<Record<"email" | "consent", string>>;
+  values?: Record<string, string>;
+};
+
+export async function requestEbook(_prev: EbookState, formData: FormData): Promise<EbookState> {
+  const get = (key: string) => String(formData.get(key) ?? "").trim();
+  const lang = getDictionary(get("lang")).lang;
+  const m = getDictionary(lang).ebook.server;
+  const values = { email: get("email") };
+  const ebook = get("ebook");
+
+  // Honeypot
+  if (get("website")) return { status: "success", message: m.success };
+
+  const errors: EbookState["errors"] = {};
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = m.errEmail;
+  if (formData.get("consent") !== "on") errors.consent = m.errConsent;
+
+  if (Object.keys(errors).length > 0) {
+    return { status: "error", message: m.invalid, errors, values };
+  }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  const to = process.env.CONTACT_TO_EMAIL;
+  if (!apiKey || !to) {
+    // No mail provider yet: record the request server-side so nothing is lost
+    // once the automated delivery is connected.
+    console.info(`E-book request (not yet configured): ${values.email} → ${ebook || "—"} [${lang}]`);
+    return { status: "success", message: m.success };
+  }
+
+  const rows = [
+    ["Materiał / Material", ebook || "—"],
+    ["E-mail", values.email],
+    ["Język strony / Site language", lang.toUpperCase()],
+  ];
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: process.env.CONTACT_FROM_EMAIL || "PION.ier <onboarding@resend.dev>",
+        to: [to],
+        reply_to: values.email,
+        subject: `PION.ier – prośba o materiał: ${ebook || "e-book"}`,
+        text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
+        html: `<table cellpadding="6">${rows
+          .map(([k, v]) => `<tr><td><b>${k}</b></td><td>${escapeHtml(v)}</td></tr>`)
+          .join("")}</table>`,
+      }),
+    });
+    if (!res.ok) throw new Error(`Resend responded ${res.status}: ${await res.text()}`);
+  } catch (err) {
+    console.error("E-book request: sending failed.", err);
+    return { status: "error", message: m.failed, values };
+  }
+
+  return { status: "success", message: m.success };
+}
