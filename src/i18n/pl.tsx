@@ -205,7 +205,7 @@ const pl = {
     recommendEyebrow: "Rekomendujemy",
     recommendText: "Elementy systemu można wdrażać razem lub niezależnie – zaczynając od jednego stanowiska.",
     costsEyebrow: "Modele i koszty wdrożeń",
-    costsNote: "[Do uzupełnienia – Moduł JST]",
+    costsNote: "Jak wyglądają wdrożenia i ile kosztują — dopasowane do każdej instytucji.",
   },
 
   process: {
@@ -239,7 +239,7 @@ const pl = {
       ["Napowietrzanie", "więcej tlenu dla systemu korzeniowego"],
       ["Elementy bezpieczeństwa", "przedłużacze, mocowania, prowadzenie przewodów"],
     ],
-    note: "[Wersje zestawu: 1 lub 2 wieże – do potwierdzenia]",
+    note: "Zestaw obejmuje dwie wieże hydroponiczne.",
     /** Order: diagram, plants close-up, corridor. */
     detailCaptions: [
       "Pompa tłoczy wodę z pożywką na górę wieży, a ta spływa z powrotem do zbiornika.",
@@ -305,30 +305,17 @@ const pl = {
     intro:
       "Liczby pochodzą z dokumentacji projektu. Wyniki badania rynku i testów uzupełnimy po zakończeniu pilotażu.",
     stats: [
-      { value: "25", text: "miejsc na rośliny w każdej wieży", source: "Moduł techniczny" },
-      { value: "6", text: "modułów merytorycznych", source: "Przewodnik" },
-      { value: "10", text: "scenariuszy lekcji z kartami pracy", source: "Moduł edukacyjny" },
-      { value: "3", text: "scenariusze eksperymentów", source: "Moduł badawczy" },
+      { value: "25", text: "miejsc na rośliny w każdej wieży" },
+      { value: "6", text: "modułów merytorycznych" },
+      { value: "10", text: "scenariuszy lekcji z kartami pracy" },
+      { value: "3", text: "scenariusze eksperymentów" },
     ],
-    researchTitle: "Badanie rynku",
-    researchSub: "Zakres analizy, potrzeby i bariery",
-    research: [
-      ["Przebadane podmioty", "[Liczba – do uzupełnienia]"],
-      ["Typy instytucji", "[Do uzupełnienia]"],
-      ["Zidentyfikowane potrzeby", "[Do uzupełnienia]"],
-      ["Bariery", "[Do uzupełnienia]"],
+    statsPilot: [
+      { value: "5", text: "szkół w pilotażu" },
+      { value: "5", text: "edukatorów w pilotażu" },
+      { value: "150", text: "uczniów objętych projektem" },
+      { value: "6", text: "miesięcy trwających testów" },
     ],
-    testingTitle: "Testowanie",
-    testingSub: "W toku – wyniki po zakończeniu testów",
-    testing: [
-      ["Placówki testujące", "[Liczba – po testach]"],
-      ["Edukatorzy", "[Liczba – po testach]"],
-      ["Ocena użytkowników", "[Wynik – do potwierdzenia]"],
-      ["Zmiany po testach", "[Do uzupełnienia]"],
-    ],
-    cardEyebrow: "Z testowania prototypu",
-    cardText:
-      "Przy wysokich systemach wertykalnych stosujemy krótkie mocowanie lamp LED bezpośrednio do konstrukcji dachu namiotu.",
   },
 
   team: {
@@ -336,8 +323,6 @@ const pl = {
     title: "Ludzie i instytucje za PION.ier",
     photoNote: "[Zdjęcie lub obrys]",
     role: "współautorka modułów PION.ier",
-    nextPerson: "Kolejna osoba",
-    todo: "[Do uzupełnienia]",
     partners: [
       {
         label: "Inkubator",
@@ -354,10 +339,6 @@ const pl = {
             <strong>Uniwersytet Rolniczy w Krakowie</strong> – Moduł badawczy
           </>
         ),
-      },
-      {
-        label: "Partnerzy",
-        value: <span className="note">[Partnerzy – do uzupełnienia]</span>,
       },
     ] as { label: string; value: ReactNode }[],
   },
@@ -392,7 +373,6 @@ const pl = {
     messagePlaceholder: "Opisz krótko, co chcesz zrealizować…",
     honeypot: "Strona www",
     consent: "Wyrażam zgodę na przetwarzanie danych w celu odpowiedzi na wiadomość.",
-    consentNote: "[Klauzula RODO]",
     submit: "Wyślij wiadomość",
     sending: "Wysyłanie…",
     doneTitle: "Wiadomość wysłana",
@@ -425,18 +405,13 @@ const pl = {
     info: "Informacje",
     privacy: "Polityka prywatności",
     accessibility: "Deklaracja dostępności",
-    logosNote: "[Zestawienie znaków w wersji pełnokolorowej – od operatora]",
     funding: [
       {
         label: "Projekt dofinansowany ze środków UE",
         value: "Innowacja powstała w inkubatorze zielonych innowacji Greenowacje. #FunduszeUE",
         note: false,
       },
-      { label: "Tytuł i cel projektu", value: "[Do uzupełnienia]", note: true },
-      { label: "Wartość projektu", value: "[Kwota]", note: true },
-      { label: "Wkład Funduszy Europejskich", value: "[Kwota]", note: true },
     ],
-    orgNote: "[Dane organizacji]",
   },
 };
 

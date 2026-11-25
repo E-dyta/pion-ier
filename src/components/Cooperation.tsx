@@ -94,12 +94,11 @@ export default function Cooperation({ t }: { t: Dictionary }) {
               <span className="eyebrow eyebrow--lime">{c.recommendEyebrow}</span>
               <p>{c.recommendText}</p>
             </div>
-            <div className="coop__card coop__card--pale">
+            <a className="coop__card coop__card--pale coop__card--link" href={`#${t.ids.contact}`}>
+              <span className="coop__card-arrow" aria-hidden="true">↗</span>
               <span className="eyebrow">{c.costsEyebrow}</span>
-              <p>
-                <span className="note">{c.costsNote}</span>
-              </p>
-            </div>
+              <p>{c.costsNote}</p>
+            </a>
           </div>
         </div>
       </div>

@@ -24,15 +24,6 @@ export default function Team({ t }: { t: Dictionary }) {
               <p className="team__role">{c.role}</p>
             </li>
           ))}
-          <li>
-            <div className="team__photo team__photo--empty" aria-hidden="true">
-              +
-            </div>
-            <h3 className="team__name team__name--muted">{c.nextPerson}</h3>
-            <p className="team__role">
-              <span className="note">{c.todo}</span>
-            </p>
-          </li>
         </ul>
 
         <dl className="team__partners">

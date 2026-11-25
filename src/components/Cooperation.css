@@ -113,6 +113,35 @@
   background-color: var(--color-yellow-pale);
 }
 
+.coop__card--link {
+  position: relative;
+  display: block;
+  padding-right: 3em;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.coop__card--link:hover,
+.coop__card--link:focus-visible {
+  background-color: var(--color-lime);
+}
+
+.coop__card-arrow {
+  position: absolute;
+  top: 1.375em;
+  right: 1.375em;
+  font-size: 1.5em;
+  line-height: 1;
+  color: var(--color-green);
+  transition: transform 0.15s ease;
+}
+
+.coop__card--link:hover .coop__card-arrow,
+.coop__card--link:focus-visible .coop__card-arrow {
+  transform: translate(0.15em, -0.15em);
+}
+
 @media screen and (max-width: 991px) {
   .coop__decor {
     width: 11em;
