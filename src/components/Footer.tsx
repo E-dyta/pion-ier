@@ -1,28 +1,31 @@
 import Image from "next/image";
-import type { Dictionary } from "@/i18n";
+import { localeBase, routes, subpagePath, type Dictionary } from "@/i18n";
 import { images } from "@/lib/images";
 import "./Footer.css";
 
-export default function Footer({ t }: { t: Dictionary }) {
+export default function Footer({ t, atHome = true }: { t: Dictionary; atHome?: boolean }) {
   const c = t.footer;
-  const { ids } = t;
+  const { ids, lang } = t;
+  const sec = (id: string) => (atHome ? `#${id}` : `${localeBase(lang)}/#${id}`);
+  const page = (slug: string) => subpagePath(lang, slug);
+
   const columns = [
     {
       title: c.project,
       links: [
-        { href: `#${ids.about}`, label: c.about },
-        { href: `#${ids.solution}`, label: c.solution },
-        { href: `#${ids.materials}`, label: c.materials },
-        { href: `#${ids.results}`, label: c.results },
+        { href: page(routes.about), label: c.about },
+        { href: page(routes.solution), label: c.solution },
+        { href: sec(ids.materials), label: c.materials },
+        { href: sec(ids.results), label: c.results },
       ],
     },
     {
       title: c.cooperation,
       links: [
-        { href: `#${ids.audience}`, label: c.forSchools },
-        { href: `#${ids.cooperation}`, label: c.forGovernment },
-        { href: `#${ids.cooperation}`, label: c.forBusiness },
-        { href: `#${ids.contact}`, label: c.contact },
+        { href: page(routes.schools), label: c.forSchools },
+        { href: page(routes.governments), label: c.forGovernment },
+        { href: page(routes.companies), label: c.forBusiness },
+        { href: sec(ids.contact), label: c.contact },
       ],
     },
     {

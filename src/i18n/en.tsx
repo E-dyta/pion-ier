@@ -1,4 +1,5 @@
 import type { Dictionary } from "./config";
+import enSubpages from "./subpages.en";
 
 /** English copy, served at "/en". Mirrors the shape of pl.tsx. */
 const en: Dictionary = {
@@ -80,6 +81,7 @@ const en: Dictionary = {
       "PION.ier combines a hydroponic micro-laboratory with ready-made lesson plans, instructions and tools – in a model that can be rolled out in different types of institutions, according to their needs and budget.",
     ],
     quote: "“Knowledge stops being a set of definitions and becomes the result of your own experience.”",
+    cta: "Meet the team and the story",
     meta: [
       {
         label: "Authors",
@@ -198,8 +200,8 @@ const en: Dictionary = {
     ],
     recommendEyebrow: "We recommend",
     recommendText: "The system components can be rolled out together or independently – starting with a single station.",
-    costsEyebrow: "Roll-out models and costs",
-    costsNote: "How roll-outs work and what they cost — tailored to each institution.",
+    costsEyebrow: "Other institutions",
+    costsNote: "Work somewhere that isn't on the list? See how we can roll out PION.ier with you.",
   },
 
   process: {
@@ -225,12 +227,28 @@ const en: Dictionary = {
       },
       { title: "Education and evaluation", text: "Classes, experiments and documenting the results." },
     ],
+    bannersTitle: "Want to go deeper?",
+    banners: [
+      {
+        eyebrow: "Offer and roll-out",
+        title: "We run the whole project",
+        text: "From choosing the equipment to workshops and reports — and we help find funding.",
+        cta: "See the offer",
+      },
+      {
+        eyebrow: "Cooperation",
+        title: "Let's develop PION.ier together",
+        text: "Universities, organisations, technology and funding partners — see where we can work together.",
+        cta: "Propose a collaboration",
+      },
+    ],
   },
 
   solution: {
     eyebrow: "Solution",
     title: "A micro-laboratory that fits in a single room",
     lead: "A modular, mobile education and research station for year-round hydroponic growing and experiments in controlled conditions.",
+    cta: "Explore the ready-to-use kit",
     photoCaption: "Two PION.ier towers with LED lighting and ventilation.",
     colElement: "Component",
     colFunction: "Function",
@@ -255,6 +273,17 @@ const en: Dictionary = {
     title: "The equipment is only the beginning",
     intro:
       "The key part of PION.ier is a complete set of handbooks, lesson plans, instructions and tools. Students start with the Knowledge Module, teachers with the Operations and Education Modules.",
+    requestCta: "Request the e-book",
+    /** Request-page slug for each cover, in the same order as `covers`. */
+    coverSlugs: [
+      "przewodnik",
+      "modul-wiedzy",
+      "modul-operacyjny",
+      "modul-techniczny",
+      "modul-edukacyjny",
+      "modul-badawczy",
+      "modul-jst",
+    ],
     covers: [
       { alt: "Cover: Guide, PION.ier series (in Polish)", audience: "To get started", desc: "a map of the whole ecosystem" },
       {
@@ -424,6 +453,42 @@ const en: Dictionary = {
       },
     ],
   },
+
+  ebook: {
+    eyebrow: "PION.ier materials",
+    titlePrefix: "Request the e-book:",
+    /** Readable module names, in the same order as materials.coverSlugs. */
+    names: [
+      "Guide",
+      "Knowledge Module",
+      "Operations Module",
+      "Technical Module",
+      "Education Module",
+      "Research Module",
+      "Local Government & Business Module",
+    ],
+    lead: "Leave your e-mail and we'll send you the chosen material as soon as it's available. The materials are released under a CC BY 4.0 licence at the start of Q2 2027.",
+    emailLabel: "E-mail *",
+    emailPlaceholder: "name@institution.org",
+    consent: "I agree to receive the chosen material and to be contacted about it.",
+    submit: "Send request",
+    sending: "Sending…",
+    doneTitle: "Thank you!",
+    doneText: "We've saved your request. We'll send the material to the address you gave once it's ready.",
+    back: "Back to materials",
+    notFoundTitle: "We couldn't find this material",
+    notFoundText: "Check the list of materials and choose again.",
+    server: {
+      errEmail: "Please enter a valid e-mail address.",
+      errConsent: "We need your consent to send the material.",
+      invalid: "Please check the highlighted fields and try again.",
+      notConfigured: "Saving requests is not set up yet. Please try again later.",
+      failed: "The request could not be sent. Please try again in a moment.",
+      success: "Thank you! We'll send the material once it's available.",
+    },
+  },
+
+  subpages: enSubpages,
 };
 
 export default en;

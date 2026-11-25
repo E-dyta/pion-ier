@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import plSubpages from "./subpages.pl";
 
 /**
  * Polish copy (default language, served at "/").
@@ -85,6 +86,7 @@ const pl = {
       "PION.ier łączy mikrolaboratorium hydroponiczne z gotowymi scenariuszami, instrukcjami i narzędziami – w modelu, który można wdrażać w różnych typach placówek, według potrzeb i budżetu.",
     ],
     quote: "„Wiedza przestaje być zbiorem definicji, a staje się efektem własnych doświadczeń.”",
+    cta: "Poznaj zespół i historię",
     meta: [
       {
         label: "Autorki",
@@ -204,8 +206,8 @@ const pl = {
     ],
     recommendEyebrow: "Rekomendujemy",
     recommendText: "Elementy systemu można wdrażać razem lub niezależnie – zaczynając od jednego stanowiska.",
-    costsEyebrow: "Modele i koszty wdrożeń",
-    costsNote: "Jak wyglądają wdrożenia i ile kosztują — dopasowane do każdej instytucji.",
+    costsEyebrow: "Inne placówki i podmioty",
+    costsNote: "Pracujesz w instytucji spoza listy? Zobacz, jak możemy wdrożyć PION.ier u Ciebie.",
   },
 
   process: {
@@ -222,12 +224,28 @@ const pl = {
       { title: "Wdrożenie", text: "Montaż z zespołem placówki, pierwsze nasadzenia i uruchomienie systemu." },
       { title: "Edukacja i ewaluacja", text: "Zajęcia, eksperymenty i dokumentowanie efektów." },
     ],
+    bannersTitle: "Chcesz wejść głębiej?",
+    banners: [
+      {
+        eyebrow: "Oferta i wdrożenie",
+        title: "Prowadzimy cały projekt",
+        text: "Od doboru sprzętu po warsztaty i raporty — i pomagamy znaleźć finansowanie.",
+        cta: "Zobacz ofertę",
+      },
+      {
+        eyebrow: "Współpraca",
+        title: "Rozwijajmy PION.ier razem",
+        text: "Uczelnie, organizacje, partnerzy technologiczni i finansujący — sprawdź, w czym możemy współpracować.",
+        cta: "Nawiąż współpracę",
+      },
+    ],
   },
 
   solution: {
     eyebrow: "Rozwiązanie",
     title: "Mikrolaboratorium, które mieści się w jednej sali",
     lead: "Modułowe, mobilne stanowisko edukacyjno-badawcze do całorocznych upraw hydroponicznych i eksperymentów w kontrolowanych warunkach.",
+    cta: "Poznaj zestaw gotowy do pracy",
     photoCaption: "Dwie wieże PION.ier z oświetleniem LED i wentylacją.",
     colElement: "Element",
     colFunction: "Funkcja",
@@ -253,6 +271,17 @@ const pl = {
     title: "Sprzęt to dopiero początek",
     intro:
       "Kluczowym elementem PION.ier jest komplet podręczników, scenariuszy, instrukcji i narzędzi. Uczniowie zaczynają od Modułu wiedzy, nauczyciele od Modułu operacyjnego i edukacyjnego.",
+    requestCta: "Poproś o e-book",
+    /** Request-page slug for each cover, in the same order as `covers`. */
+    coverSlugs: [
+      "przewodnik",
+      "modul-wiedzy",
+      "modul-operacyjny",
+      "modul-techniczny",
+      "modul-edukacyjny",
+      "modul-badawczy",
+      "modul-jst",
+    ],
     /** Same order as `covers` in src/lib/images.ts. */
     covers: [
       { alt: "Okładka: Przewodnik, seria PION.ier", audience: "Na start", desc: "mapa całego ekosystemu" },
@@ -413,6 +442,44 @@ const pl = {
       },
     ],
   },
+
+  /** E-book request page (/materialy/[slug]) — the form collects an e-mail; the
+   *  automated delivery is wired up later. */
+  ebook: {
+    eyebrow: "Materiały PION.ier",
+    titlePrefix: "Zamów e-book:",
+    /** Readable module names, in the same order as materials.coverSlugs. */
+    names: [
+      "Przewodnik",
+      "Moduł wiedzy",
+      "Moduł operacyjny",
+      "Moduł techniczny",
+      "Moduł edukacyjny",
+      "Moduł badawczy",
+      "Moduł dla JST i biznesu",
+    ],
+    lead: "Zostaw adres e-mail, a wyślemy Ci wybrany materiał, gdy tylko będzie dostępny. Materiały udostępniamy na licencji CC BY 4.0 na początku II kwartału 2027 r.",
+    emailLabel: "E-mail *",
+    emailPlaceholder: "adres@instytucja.pl",
+    consent: "Wyrażam zgodę na otrzymanie wybranego materiału i kontakt w tej sprawie.",
+    submit: "Wyślij prośbę",
+    sending: "Wysyłanie…",
+    doneTitle: "Dziękujemy!",
+    doneText: "Zapisaliśmy Twoją prośbę. Wyślemy materiał na podany adres, gdy będzie gotowy.",
+    back: "Wróć do materiałów",
+    notFoundTitle: "Nie znaleźliśmy tego materiału",
+    notFoundText: "Sprawdź listę materiałów i wybierz ponownie.",
+    server: {
+      errEmail: "Podaj poprawny adres e-mail.",
+      errConsent: "Zgoda jest wymagana, abyśmy mogli wysłać materiał.",
+      invalid: "Sprawdź zaznaczone pola i spróbuj ponownie.",
+      notConfigured: "Zapisywanie próśb nie jest jeszcze skonfigurowane. Spróbuj ponownie później.",
+      failed: "Nie udało się wysłać prośby. Spróbuj ponownie za chwilę.",
+      success: "Dziękujemy! Wyślemy materiał, gdy będzie dostępny.",
+    },
+  },
+
+  subpages: plSubpages,
 };
 
 export default pl;

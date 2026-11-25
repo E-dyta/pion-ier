@@ -15,47 +15,29 @@
   line-height: 1.63; /* 31 / 19 */
 }
 
-.solution__table {
-  width: 100%;
-  margin-top: 1.5em;
-  border-collapse: collapse;
-  line-height: 1.56; /* 25 / 16 */
+.solution__inline-photo {
+  margin-top: 2em;
+  max-width: 28em;
 }
 
-.solution__table thead th {
-  display: table-cell;
-  padding-bottom: 0.9em;
-  text-align: left;
-  border-bottom: 1px solid rgb(250 245 231 / 0.45);
-}
-
-.solution__table tbody th,
-.solution__table tbody td {
-  padding-block: 0.875em;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid rgb(250 245 231 / 0.2);
-}
-
-.solution__table tbody th {
-  width: 14.5em; /* 232px */
-  padding-right: 1.5em;
-  font-weight: 700;
-}
-
-.solution__note {
-  margin-top: 1.4em;
-}
-
-.solution__details {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  column-gap: 1.75em;
-  margin-top: 4.9em;
-}
-
-.solution__detail-img {
+.solution__inline-photo .figure__img {
   aspect-ratio: 354 / 260;
+}
+
+.solution__cta {
+  margin-top: 2.25em;
+}
+
+/* Lime button so it reads on the dark-green section */
+.solution__btn {
+  background-color: var(--color-lime-accent);
+  color: var(--color-green);
+  border-color: var(--color-lime-accent);
+}
+
+.solution__btn:hover {
+  background-color: var(--color-lime);
+  border-color: var(--color-lime);
 }
 
 @media screen and (max-width: 991px) {
@@ -71,42 +53,10 @@
   .solution__content {
     grid-row: 1;
   }
-
-  .solution__details {
-    margin-top: 4em;
-    column-gap: 1.25em;
-  }
 }
 
 @media screen and (max-width: 767px) {
-  .solution__table tbody th {
-    width: 42%;
-  }
-
-  .solution__details {
-    grid-template-columns: 1fr;
-    row-gap: 2em;
-    margin-top: 3em;
-  }
-}
-
-@media screen and (max-width: 479px) {
-  .solution__table tbody th,
-  .solution__table tbody td {
-    display: block;
-    width: 100%;
-  }
-
-  .solution__table thead {
-    display: none;
-  }
-
-  .solution__table tbody th {
-    padding-bottom: 0.2em;
-    border-bottom: 0;
-  }
-
-  .solution__table tbody td {
-    padding-top: 0;
+  .solution__inline-photo {
+    max-width: 100%;
   }
 }

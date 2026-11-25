@@ -1,0 +1,126 @@
+.ebook {
+  padding-block: 4.5em 6em;
+}
+
+.ebook__grid {
+  display: grid;
+  grid-template-columns: 15em 1fr;
+  column-gap: 4em;
+  align-items: start;
+}
+
+.ebook__cover img {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 12px 30px rgb(23 60 38 / 0.14);
+}
+
+.ebook__title {
+  margin-top: 0.4em;
+  font-size: 2.5em;
+  letter-spacing: -1px;
+}
+
+.ebook__lead {
+  margin-top: 1em;
+  max-width: 56ch;
+  color: var(--color-text-muted);
+}
+
+/* ---- Form ---------------------------------------------------------------- */
+
+.ebook__form {
+  display: grid;
+  gap: 1.25em;
+  max-width: 34em;
+  margin-top: 2em;
+}
+
+.ebook__field {
+  display: grid;
+  gap: 0.4em;
+}
+
+.ebook__label {
+  font-weight: 600;
+  color: var(--color-green);
+}
+
+.ebook__form input[type="email"] {
+  width: 100%;
+  padding: 0.8em 1em;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.ebook__form input[type="email"]:focus-visible {
+  border-color: var(--color-green);
+}
+
+.ebook__check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6em;
+  align-items: start;
+  line-height: 1.5;
+  font-size: 0.9375em;
+  color: var(--color-text-muted);
+}
+
+.ebook__check input {
+  margin-top: 0.2em;
+}
+
+.ebook__error {
+  font-size: 0.875em;
+  color: var(--color-note);
+}
+
+.ebook__error--form {
+  font-weight: 600;
+}
+
+.ebook__form--done {
+  max-width: 34em;
+  margin-top: 2em;
+  padding: 1.75em 2em;
+  background-color: var(--color-lime);
+  border-radius: var(--radius-md);
+}
+
+.ebook__form--done h2 {
+  font-size: 1.375em;
+  margin-bottom: 0.4em;
+}
+
+.ebook__back {
+  margin-top: 1.75em;
+}
+
+.ebook__notfound {
+  display: grid;
+  gap: 1em;
+  justify-items: start;
+  max-width: 44ch;
+}
+
+@media screen and (max-width: 767px) {
+  .ebook {
+    padding-block: 3em 4em;
+  }
+
+  .ebook__grid {
+    grid-template-columns: 1fr;
+    row-gap: 2em;
+  }
+
+  .ebook__cover {
+    max-width: 11em;
+  }
+
+  .ebook__title {
+    font-size: 2em;
+  }
+}

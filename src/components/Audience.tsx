@@ -1,14 +1,14 @@
 import Image from "next/image";
-import type { Dictionary } from "@/i18n";
+import { routes, subpagePath, type Dictionary, type RouteKey } from "@/i18n";
 import { images, type SiteImage } from "@/lib/images";
 import "./Audience.css";
 
 /** Same order as `audience.rows` in the dictionaries. */
-const visuals: { image: SiteImage; tone: "grey" | "yellow" | "lime" }[] = [
-  { image: images.audienceSchools, tone: "grey" },
-  { image: images.audienceJst, tone: "yellow" },
-  { image: images.audienceBusiness, tone: "lime" },
-  { image: images.audienceInstitutions, tone: "grey" },
+const visuals: { image: SiteImage; tone: "grey" | "yellow" | "lime"; route: RouteKey }[] = [
+  { image: images.audienceSchools, tone: "grey", route: "schools" },
+  { image: images.audienceJst, tone: "yellow", route: "governments" },
+  { image: images.audienceBusiness, tone: "lime", route: "companies" },
+  { image: images.audienceInstitutions, tone: "grey", route: "institutions" },
 ];
 
 export default function Audience({ t }: { t: Dictionary }) {
@@ -28,7 +28,7 @@ export default function Audience({ t }: { t: Dictionary }) {
 
         <ul className="audience__list">
           {c.rows.map((row, i) => {
-            const { image, tone } = visuals[i];
+            const { image, tone, route } = visuals[i];
             return (
               <li key={row.title} className="audience__row">
                 <div className={`audience__thumb audience__thumb--${tone}`}>
@@ -52,7 +52,7 @@ export default function Audience({ t }: { t: Dictionary }) {
                   ))}
                 </ul>
                 <p className="audience__cta">
-                  <a href={`#${t.ids.contact}`} className="link">
+                  <a href={subpagePath(t.lang, routes[route])} className="link">
                     {row.cta}
                   </a>
                 </p>

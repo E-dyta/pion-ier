@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { locales, type Dictionary, type Locale } from "@/i18n/config";
+import { localeBase, locales, type Dictionary, type Locale } from "@/i18n/config";
 import { images } from "@/lib/images";
 import "./Header.css";
 
@@ -10,24 +10,30 @@ type Props = {
   lang: Locale;
   t: Dictionary["header"];
   ids: Dictionary["ids"];
+  /** On the homepage, section links are same-page hashes; on subpages they point back home. */
+  atHome?: boolean;
 };
 
-export default function Header({ lang, t, ids }: Props) {
+export default function Header({ lang, t, ids, atHome = true }: Props) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
+  /** Homepage root for this language (used to reach sections from a subpage). */
+  const home = `${localeBase(lang)}/`;
+  const sec = (id: string) => (atHome ? `#${id}` : `${home}#${id}`);
+
   const nav = [
-    { href: `#${ids.about}`, label: t.nav.about },
-    { href: `#${ids.audience}`, label: t.nav.audience },
-    { href: `#${ids.cooperation}`, label: t.nav.cooperation },
-    { href: `#${ids.solution}`, label: t.nav.solution },
-    { href: `#${ids.results}`, label: t.nav.results },
+    { href: sec(ids.about), label: t.nav.about },
+    { href: sec(ids.audience), label: t.nav.audience },
+    { href: sec(ids.cooperation), label: t.nav.cooperation },
+    { href: sec(ids.solution), label: t.nav.solution },
+    { href: sec(ids.results), label: t.nav.results },
   ];
 
   return (
     <header className="header">
       <div className="header__inner container">
-        <a href={`#${ids.top}`} className="header__logo" aria-label={t.home} onClick={close}>
+        <a href={atHome ? `#${ids.top}` : home} className="header__logo" aria-label={t.home} onClick={close}>
           <Image src={images.logo.src} alt="" width={images.logo.width} height={images.logo.height} priority />
         </a>
 
@@ -71,7 +77,7 @@ export default function Header({ lang, t, ids }: Props) {
                 </li>
               ))}
             </ul>
-            <a href={`#${ids.contact}`} className="btn btn--sm header__cta" onClick={close}>
+            <a href={sec(ids.contact)} className="btn btn--sm header__cta" onClick={close}>
               {t.cta}
             </a>
           </div>

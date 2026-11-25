@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Dictionary } from "@/i18n";
+import { routes, subpagePath, type Dictionary } from "@/i18n";
 import { images } from "@/lib/images";
 import "./Cooperation.css";
 
@@ -94,7 +94,10 @@ export default function Cooperation({ t }: { t: Dictionary }) {
               <span className="eyebrow eyebrow--lime">{c.recommendEyebrow}</span>
               <p>{c.recommendText}</p>
             </div>
-            <a className="coop__card coop__card--pale coop__card--link" href={`#${t.ids.contact}`}>
+            <a
+              className="coop__card coop__card--pale coop__card--link"
+              href={subpagePath(t.lang, routes.institutions)}
+            >
               <span className="coop__card-arrow" aria-hidden="true">↗</span>
               <span className="eyebrow">{c.costsEyebrow}</span>
               <p>{c.costsNote}</p>

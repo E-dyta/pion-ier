@@ -91,3 +91,8 @@
     border-bottom: 1px solid var(--color-border);
   }
 }
+
+/* CTA to the About subpage */
+.about__cta {
+  margin-top: 1.75em;
+}
