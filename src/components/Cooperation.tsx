@@ -6,6 +6,8 @@ import "./Cooperation.css";
 export default function Cooperation({ t }: { t: Dictionary }) {
   const c = t.cooperation;
   const paths = c.paths;
+  /** Per-column subpage, same order as `paths` (A. local gov, B. business, C. facilities → schools). */
+  const pathRoutes = [routes.governments, routes.companies, routes.schools];
   return (
     <section className="coop" id={t.ids.cooperation}>
       <div className="coop__band">
@@ -77,9 +79,9 @@ export default function Cooperation({ t }: { t: Dictionary }) {
                 </tr>
                 <tr className="coop__row--tint coop__row--cta">
                   <td />
-                  {paths.map((p) => (
+                  {paths.map((p, i) => (
                     <td key={p.name} data-label={p.name}>
-                      <a href={`#${t.ids.contact}`} className="btn btn--sm">
+                      <a href={subpagePath(t.lang, pathRoutes[i])} className="btn btn--sm">
                         {p.cta}
                       </a>
                     </td>
