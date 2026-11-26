@@ -34,7 +34,7 @@ function Heading({ level = 2, children }: { level?: 2 | 3; children: ReactNode }
   );
 }
 
-function BlockView({ block }: { block: Block }) {
+function BlockView({ block, index }: { block: Block; index: number }) {
   switch (block.type) {
     case "prose":
       return (
@@ -111,6 +111,99 @@ function BlockView({ block }: { block: Block }) {
               </li>
             ))}
           </ol>
+        </div>
+      );
+
+    case "timeline":
+      return (
+        <div className="blocks__block">
+          {block.heading && <Heading>{block.heading}</Heading>}
+          {block.intro && <p className="lead blocks__intro">{rich(block.intro)}</p>}
+          <ol className="blocks__timeline">
+            {block.items.map((item, i) => (
+              <li key={i} className="blocks__tl-item">
+                <span className="blocks__tl-dot" aria-hidden="true" />
+                {item.marker && <span className="blocks__tl-marker">{item.marker}</span>}
+                <h3 className="blocks__tl-title">{item.title}</h3>
+                {item.text && <p className="blocks__tl-text">{rich(item.text)}</p>}
+              </li>
+            ))}
+          </ol>
+        </div>
+      );
+
+    case "stats":
+      return (
+        <div className="blocks__block">
+          {block.heading && <Heading>{block.heading}</Heading>}
+          {block.intro && <p className="lead blocks__intro">{rich(block.intro)}</p>}
+          <dl className="blocks__stats">
+            {block.items.map((item, i) => (
+              <div key={i} className="blocks__stat">
+                <dt className="blocks__stat-value">{item.value}</dt>
+                <dd className="blocks__stat-label">{item.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      );
+
+    case "toggle": {
+      const name = `toggle-${index}`;
+      return (
+        <div className="blocks__block">
+          {block.heading && <Heading>{block.heading}</Heading>}
+          {block.intro && <p className="lead blocks__intro">{rich(block.intro)}</p>}
+          <div className="blocks__toggle">
+            <div className="blocks__toggle-tabs" role="tablist">
+              {block.items.map((item, i) => (
+                <label key={i} className="blocks__toggle-tab">
+                  <input
+                    type="radio"
+                    name={name}
+                    value={i}
+                    defaultChecked={i === 0}
+                    className="blocks__toggle-radio"
+                  />
+                  <span>{item.label}</span>
+                </label>
+              ))}
+            </div>
+            <div className="blocks__toggle-panels">
+              {block.items.map((item, i) => (
+                <div key={i} className="blocks__toggle-panel" data-index={i}>
+                  <h3 className="blocks__card-title">{item.title}</h3>
+                  <p className="blocks__card-text">{rich(item.text)}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    case "split":
+      return (
+        <div className="blocks__block">
+          {block.heading && <Heading>{block.heading}</Heading>}
+          {block.intro && <p className="lead blocks__intro">{rich(block.intro)}</p>}
+          <div className="blocks__split-list">
+            {block.items.map((item, i) => (
+              <article key={i} className="blocks__split">
+                <h3 className="blocks__split-title">{item.title}</h3>
+                <div className="blocks__split-cols">
+                  <div className="blocks__split-col">
+                    <span className="eyebrow eyebrow--note">{block.seekLabel}</span>
+                    <p>{rich(item.seek)}</p>
+                  </div>
+                  <div className="blocks__split-col blocks__split-col--offer">
+                    <span className="eyebrow eyebrow--lime">{block.offerLabel}</span>
+                    <p>{rich(item.offer)}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       );
 
@@ -199,7 +292,7 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
   return (
     <>
       {blocks.map((block, i) => (
-        <BlockView key={i} block={block} />
+        <BlockView key={i} block={block} index={i} />
       ))}
     </>
   );

@@ -16,17 +16,17 @@ export type Action = {
 export type Block =
   /** One or more paragraphs, with an optional heading above them. */
   | { type: "prose"; heading?: string; level?: 2 | 3; body: string[] }
-  /** A bulleted / numbered / check list, with an optional intro and footnote. */
+  /** A bulleted / numbered / check / tag-pill list, with an optional intro and footnote. */
   | {
       type: "list";
       heading?: string;
       level?: 2 | 3;
-      variant?: "bullet" | "check" | "number";
+      variant?: "bullet" | "check" | "number" | "tag";
       intro?: string;
       items: string[];
       footnote?: string;
     }
-  /** A grid of titled cards (tiles, models, team bios, tabs…). */
+  /** A grid of titled cards (tiles, models, team bios, specs…). */
   | {
       type: "cards";
       heading?: string;
@@ -37,9 +37,34 @@ export type Block =
     }
   /** A numbered process (steps). */
   | { type: "steps"; heading?: string; intro?: string; items: { title: string; text: string }[] }
+  /** A vertical, connected timeline — phases/stages with an optional marker label. */
+  | {
+      type: "timeline";
+      heading?: string;
+      intro?: string;
+      items: { marker?: string; title: string; text?: string }[];
+    }
+  /** A row of stat tiles (numbers / key facts). */
+  | { type: "stats"; heading?: string; intro?: string; items: { value: string; label: string }[] }
+  /** A CSS-only tabbed toggle (up to 4 panels). */
+  | {
+      type: "toggle";
+      heading?: string;
+      intro?: string;
+      items: { label: string; title: string; text: string }[];
+    }
+  /** A two-column "what we look for / what we offer" comparison per item. */
+  | {
+      type: "split";
+      heading?: string;
+      intro?: string;
+      seekLabel: string;
+      offerLabel: string;
+      items: { title: string; seek: string; offer: string }[];
+    }
   /** A simple data table. */
   | { type: "table"; heading?: string; intro?: string; columns: string[]; rows: string[][]; note?: string }
-  /** A FAQ (accordion-free: open <details> list). */
+  /** A FAQ (open <details> accordion list). */
   | { type: "faq"; heading?: string; items: { q: string; a: string }[] }
   /** A highlighted note / honest disclaimer. */
   | { type: "callout"; tone?: "lime" | "cream" | "green"; title?: string; body: string[] }
@@ -48,7 +73,16 @@ export type Block =
 
 export type SubpageContent = {
   meta: { title: string; description: string };
-  hero: { eyebrow: string; title: string; lead: string; actions: Action[] };
+  /** Back link to the homepage section this subpage was opened from. */
+  back: { label: string; section: string };
+  hero: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    actions: Action[];
+    /** Optional stat tiles shown as a composed aside next to the hero copy. */
+    facts?: { value: string; label: string }[];
+  };
   blocks: Block[];
 };
 

@@ -7,7 +7,7 @@ export default function Process({ t }: { t: Dictionary }) {
   const c = t.process;
   const bannerRoutes = [routes.offer, routes.cooperation];
   return (
-    <section className="process section section--white">
+    <section className="process section section--white" id={t.ids.process}>
       <div className="container">
         <span className="eyebrow">{c.eyebrow}</span>
         <h2 className="title">

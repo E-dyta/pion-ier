@@ -21,6 +21,7 @@ const pl = {
     about: "o-projekcie",
     audience: "zastosowania",
     cooperation: "wspolpraca",
+    process: "jak-wspolpracujemy",
     solution: "rozwiazanie",
     materials: "materialy",
     results: "rezultaty",
@@ -272,37 +273,41 @@ const pl = {
     intro:
       "Kluczowym elementem PION.ier jest komplet podręczników, scenariuszy, instrukcji i narzędzi. Uczniowie zaczynają od Modułu wiedzy, nauczyciele od Modułu operacyjnego i edukacyjnego.",
     requestCta: "Poproś o e-book",
+    comingSoon: "Wkrótce",
     /** Request-page slug for each cover, in the same order as `covers`. */
     coverSlugs: [
       "przewodnik",
       "modul-wiedzy",
       "modul-operacyjny",
       "modul-techniczny",
-      "modul-edukacyjny",
-      "modul-badawczy",
       "modul-jst",
+      "modul-badawczy",
+      "modul-edukacyjny",
     ],
-    /** Same order as `covers` in src/lib/images.ts. */
+    /** Same order as `covers` in src/lib/images.ts. `num` is shown in the caption (the number is small on the artwork). */
     covers: [
-      { alt: "Okładka: Przewodnik, seria PION.ier", audience: "Na start", desc: "mapa całego ekosystemu" },
+      { num: "Przewodnik", alt: "Okładka: Przewodnik, seria PION.ier", audience: "Na start", desc: "mapa całego ekosystemu" },
       {
+        num: "Moduł 1",
         alt: "Okładka: Moduł wiedzy, moduł 1 z 6",
         audience: "Dla uczniów",
         desc: "hydroponika, bioróżnorodność, zielone zawody",
       },
       {
+        num: "Moduł 2",
         alt: "Okładka: Moduł operacyjny, moduł 2 z 6",
         audience: "Dla nauczycieli",
         desc: "role, organizacja, nasadzenia",
       },
-      { alt: "Okładka: Moduł techniczny, moduł 3 z 6", audience: "Dla montujących", desc: "4 instrukcje montażu" },
-      { alt: "Okładka: Moduł edukacyjny, moduł 4 z 6", audience: "Dla nauczycieli", desc: "10 scenariuszy lekcji" },
-      { alt: "Okładka: Moduł badawczy, moduł 5 z 6", audience: "Dla badaczy", desc: "3 scenariusze eksperymentów" },
+      { num: "Moduł 3", alt: "Okładka: Moduł techniczny, moduł 3 z 6", audience: "Dla montujących", desc: "4 instrukcje montażu" },
       {
-        alt: "Okładka: Moduł JST, moduł 6 z 6 — w przygotowaniu",
+        num: "Moduł 4",
+        alt: "Okładka: Moduł JST, moduł 4 z 6",
         audience: "Dla JST i biznesu",
         desc: "modele wdrożeń, koszty",
       },
+      { num: "Moduł 5", alt: "Okładka: Moduł badawczy, moduł 5 z 6", audience: "Dla badaczy", desc: "3 scenariusze eksperymentów" },
+      { num: "Moduł 6", alt: "Okładka: Moduł edukacyjny, moduł 6 z 6", audience: "Dla nauczycieli", desc: "10 scenariuszy lekcji" },
     ],
     lessonsTitle: "Przykładowe scenariusze lekcji",
     lessons: [
@@ -377,9 +382,8 @@ const pl = {
     title: "Porozmawiajmy o PION.ier w Twojej instytucji",
     lead: "Napisz, kim jesteś i co chcesz zrealizować. Odpowiemy z propozycją pierwszego kroku.",
     details: [
-      ["E-mail", "[Adres e-mail – do uzupełnienia]"],
-      ["Telefon", "[Telefon – do uzupełnienia]"],
-      ["Organizacja", "[Nazwa i dane – do uzupełnienia]"],
+      ["E-mail", "hello@pionier.com"],
+      ["Telefon", "+48 512 971 958"],
     ],
   },
 
@@ -454,9 +458,9 @@ const pl = {
       "Moduł wiedzy",
       "Moduł operacyjny",
       "Moduł techniczny",
-      "Moduł edukacyjny",
-      "Moduł badawczy",
       "Moduł dla JST i biznesu",
+      "Moduł badawczy",
+      "Moduł edukacyjny",
     ],
     lead: "Zostaw adres e-mail, a wyślemy Ci wybrany materiał, gdy tylko będzie dostępny. Materiały udostępniamy na licencji CC BY 4.0 na początku II kwartału 2027 r.",
     emailLabel: "E-mail *",
