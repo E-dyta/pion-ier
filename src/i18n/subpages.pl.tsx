@@ -10,6 +10,14 @@ const A = {
   offer: subpagePath("pl", routes.offer),
 };
 
+/** Back-link targets (labelled by the homepage section the subpage opens from). */
+const BACK = {
+  audience: { label: "Zastosowania", section: "audience" },
+  process: { label: "Jak współpracujemy", section: "process" },
+  about: { label: "O projekcie", section: "about" },
+  solution: { label: "Rozwiązanie", section: "solution" },
+};
+
 const PHONE = "+48 512 971 958 (pon.–pt., 10:00–16:00)";
 
 const plSubpages: SubpagesContent = {
@@ -20,6 +28,7 @@ const plSubpages: SubpagesContent = {
       description:
         "Uczniowie montują stanowisko, prowadzą uprawę i eksperymenty. Nauczyciel dostaje gotowe scenariusze i instrukcje. Sprawdź, jak zacząć.",
     },
+    back: BACK.audience,
     hero: {
       eyebrow: "PION.ier w szkole",
       title: "PION.ier w szkole",
@@ -27,6 +36,12 @@ const plSubpages: SubpagesContent = {
       actions: [
         { label: "Umów bezpłatną konsultację dla szkoły", href: A.contact, variant: "primary" },
         { label: "Powiadom mnie o materiałach", href: A.materials, variant: "link" },
+      ],
+      facts: [
+        { value: "10", label: "gotowych scenariuszy lekcji" },
+        { value: "3", label: "protokoły eksperymentów" },
+        { value: "≈1×1 m", label: "potrzebnego miejsca" },
+        { value: "cały rok", label: "uprawa i zajęcia" },
       ],
     },
     blocks: [
@@ -74,32 +89,33 @@ const plSubpages: SubpagesContent = {
         ],
       },
       {
-        type: "table",
-        heading: "Jak może wyglądać semestr z PION.ier",
-        columns: ["Etap", "Zajęcia"],
-        rows: [
-          ["Tydzień 1–2", "Scenariusze 1–3: skąd bierze się żywność, bioróżnorodność, jak działa hydroponika"],
-          ["Tydzień 3", "Montaż stanowiska i nasadzenia (najlepiej blok dwóch lekcji)"],
-          ["Tydzień 4", "Scenariusz 5 albo protokół z Modułu Badawczego: projektowanie eksperymentu"],
-          ["Tydzień 5–8", "Obserwacje: 5–10 minut tygodniowo, plus wybrane scenariusze (uprawy współrzędne, smart farming)"],
-          ["Tydzień 9", "Analiza wyników eksperymentu"],
-          ["Tydzień 10", "Scenariusze 6 i 9: kompetencje i zielone zawody"],
-        ],
-        note: "To propozycja. Scenariusze można dobierać i przestawiać.",
-      },
-      {
-        type: "cards",
+        type: "toggle",
         heading: "W liceum i w technikum",
-        columns: 2,
+        intro: "Te same materiały sprawdzają się w różnych typach szkół — wybierz swój profil.",
         items: [
           {
+            label: "Liceum",
             title: "Liceum",
             text: "Najwięcej korzyści dla klas o profilu biologiczno-chemicznym i matematyczno-przyrodniczym. Eksperymenty uczą pracy z hipotezą, zmiennymi i danymi, a lekcje o zawodach i kierunkach studiów pomagają w wyborze dalszej drogi.",
           },
           {
+            label: "Technikum i szkoła branżowa",
             title: "Technikum i szkoła branżowa",
             text: "Dla profili związanych z żywieniem, gastronomią, technologią żywności, rolnictwem i ochroną środowiska. Zioła i warzywa liściowe z własnej uprawy można wykorzystać w pracowni. Uczniowie poznają technologię, której branża zaczyna używać.",
           },
+        ],
+      },
+      {
+        type: "timeline",
+        heading: "Jak może wyglądać semestr z PION.ier",
+        intro: "To propozycja — scenariusze można dobierać i przestawiać.",
+        items: [
+          { marker: "Tydzień 1–2", title: "Scenariusze 1–3", text: "Skąd bierze się żywność, bioróżnorodność, jak działa hydroponika." },
+          { marker: "Tydzień 3", title: "Montaż stanowiska i nasadzenia", text: "Najlepiej jako blok dwóch lekcji." },
+          { marker: "Tydzień 4", title: "Projektowanie eksperymentu", text: "Scenariusz 5 albo protokół z Modułu Badawczego." },
+          { marker: "Tydzień 5–8", title: "Obserwacje", text: "5–10 minut tygodniowo, plus wybrane scenariusze (uprawy współrzędne, smart farming)." },
+          { marker: "Tydzień 9", title: "Analiza wyników eksperymentu" },
+          { marker: "Tydzień 10", title: "Kompetencje i zielone zawody", text: "Scenariusze 6 i 9." },
         ],
       },
       {
@@ -132,8 +148,9 @@ const plSubpages: SubpagesContent = {
         ],
       },
       {
-        type: "prose",
-        heading: "Z pilotażu",
+        type: "callout",
+        tone: "lime",
+        title: "Z pilotażu",
         body: [
           "W czerwcu i lipcu 2026 r. uczniowie szkoły ponadpodstawowej zmontowali pierwsze stanowisko i przeprowadzili przesadzanie roślin. Ich doświadczenia pomogły nam poprawić instrukcje i zmienić konfigurację na dwie niskie wieże.",
         ],
@@ -157,11 +174,18 @@ const plSubpages: SubpagesContent = {
       description:
         "Jeden model dla szkół, domów kultury i placówek społecznych. Etapy wdrożenia, wskaźniki, pełna obsługa i pomoc w pozyskaniu finansowania.",
     },
+    back: BACK.audience,
     hero: {
       eyebrow: "PION.ier dla samorządów",
       title: "PION.ier dla samorządów",
       lead: "Powtarzalny model praktycznej edukacji przyrodniczej dla szkół, domów kultury i placówek społecznych. Proponujemy etapy wdrożenia i wskaźniki do monitorowania efektów, a nasz zespół przeprowadzi projekt i pomoże w pozyskaniu finansowania.",
       actions: [{ label: "Umów bezpłatną konsultację dla gminy", href: A.contact, variant: "primary" }],
+      facts: [
+        { value: "3", label: "modele wdrożenia w gminie" },
+        { value: "4", label: "etapy — od pilotażu do programu" },
+        { value: "cały rok", label: "działa w każdym budynku" },
+        { value: "4,8 kWh", label: "zmierzone zużycie na dobę" },
+      ],
     },
     blocks: [
       {
@@ -183,14 +207,14 @@ const plSubpages: SubpagesContent = {
         ],
       },
       {
-        type: "steps",
+        type: "timeline",
         heading: "Wdrażanie etapami",
         intro: "Proponujemy zacząć od małej skali i rozszerzać program na podstawie danych.",
         items: [
-          { title: "Etap 1 — pilotaż (miesiące 1–6)", text: "2–3 stanowiska w wybranych placówkach, np. w liceum i domu kultury. Kadra poznaje rozwiązanie, a gmina zbiera pierwsze obserwacje." },
-          { title: "Etap 2 — ewaluacja (miesiące 7–12)", text: "Zakończenie pierwszego cyklu, raport z realizacji. Zbiory mogą trafić na lokalne wydarzenia lub warsztaty międzyszkolne." },
-          { title: "Etap 3 — rozszerzenie (rok 2)", text: "Kolejne placówki. Liderzy z pilotażu wspierają nowe zespoły. Możliwy jest międzyszkolny konkurs, np. na najlepsze wyniki przy najmniejszym zużyciu wody i energii (w przygotowaniu)." },
-          { title: "Etap 4 — program gminny (rok 3 i dalej)", text: "Na podstawie zebranych danych gmina może włączyć program do lokalnych strategii i ubiegać się o dofinansowanie zewnętrzne." },
+          { marker: "Etap 1 · miesiące 1–6", title: "Pilotaż", text: "2–3 stanowiska w wybranych placówkach, np. w liceum i domu kultury. Kadra poznaje rozwiązanie, a gmina zbiera pierwsze obserwacje." },
+          { marker: "Etap 2 · miesiące 7–12", title: "Ewaluacja", text: "Zakończenie pierwszego cyklu, raport z realizacji. Zbiory mogą trafić na lokalne wydarzenia lub warsztaty międzyszkolne." },
+          { marker: "Etap 3 · rok 2", title: "Rozszerzenie", text: "Kolejne placówki. Liderzy z pilotażu wspierają nowe zespoły. Możliwy jest międzyszkolny konkurs, np. na najlepsze wyniki przy najmniejszym zużyciu wody i energii (w przygotowaniu)." },
+          { marker: "Etap 4 · rok 3 i dalej", title: "Program gminny", text: "Na podstawie zebranych danych gmina może włączyć program do lokalnych strategii i ubiegać się o dofinansowanie zewnętrzne." },
         ],
       },
       {
@@ -216,27 +240,18 @@ const plSubpages: SubpagesContent = {
         ],
       },
       {
-        type: "list",
-        heading: "Jak mierzyć efekty — ilościowe",
-        variant: "bullet",
-        intro: "Proponujemy wskaźniki, które gmina może uzgodnić z placówkami.",
+        type: "split",
+        heading: "Jak mierzyć efekty",
+        intro: "Proponujemy wskaźniki, które gmina może uzgodnić z placówkami. To cele ewaluacji, a nie wyniki.",
+        seekLabel: "Ilościowe",
+        offerLabel: "Jakościowe",
         items: [
-          "liczba placówek i uczestników,",
-          "liczba i rodzaj przeprowadzonych eksperymentów,",
-          "zużycie wody i energii mierzone na stanowiskach.",
+          {
+            title: "Wskaźniki programu",
+            seek: "Liczba placówek i uczestników, liczba i rodzaj przeprowadzonych eksperymentów, zużycie wody i energii mierzone na stanowiskach.",
+            offer: "Czy uczniowie potrafią samodzielnie zebrać i zinterpretować dane z uprawy, czy rozumieją zależności między sposobem uprawy a zasobami, czy materiały skróciły nauczycielom czas przygotowania zajęć.",
+          },
         ],
-      },
-      {
-        type: "list",
-        heading: "Jak mierzyć efekty — jakościowe",
-        variant: "bullet",
-        intro: "Ankiety i karty obserwacji:",
-        items: [
-          "czy uczniowie potrafią samodzielnie zebrać i zinterpretować dane z uprawy,",
-          "czy rozumieją zależności między sposobem uprawy a zasobami,",
-          "czy materiały skróciły nauczycielom czas przygotowania zajęć.",
-        ],
-        footnote: "To propozycje celów ewaluacji, a nie wyniki. Karty obserwacji są częścią materiałów.",
       },
       {
         type: "callout",
@@ -270,20 +285,34 @@ const plSubpages: SubpagesContent = {
       description:
         "Program w szkołach Twojego regionu albo farma hydroponiczna w firmie — zaprojektowane, dostarczone i opisane w raporcie. Porozmawiajmy.",
     },
+    back: BACK.audience,
     hero: {
       eyebrow: "Partnerstwo dla firm",
       title: "Partnerstwo z PION.ier dla firm",
       lead: "Dwa sposoby zaangażowania: program praktycznej edukacji przyrodniczej w szkołach Państwa regionu albo farma hydroponiczna w firmie. Projektujemy, dostarczamy, prowadzimy warsztaty i przygotowujemy raport z realizacji.",
       actions: [{ label: "Porozmawiajmy o partnerstwie", href: A.contact, variant: "primary" }],
+      facts: [
+        { value: "2", label: "kierunki współpracy" },
+        { value: "4,8 kWh", label: "zużycie mierzone, nie szacowane" },
+        { value: "raport", label: "z realizacji do komunikacji" },
+      ],
     },
     blocks: [
       {
-        type: "cards",
+        type: "toggle",
         heading: "Dwa kierunki współpracy",
-        columns: 2,
+        intro: "Wybierz model, który pasuje do celów firmy.",
         items: [
-          { title: "Program w szkołach regionu", text: "Firma finansuje stanowiska PION.ier w wybranych szkołach, a my wdrażamy je razem z placówkami. Uczniowie przez cały rok prowadzą uprawy i eksperymenty. Pracownicy mogą dołączyć przy montażu albo poprowadzić zajęcia o swoim zawodzie." },
-          { title: "Farma hydroponiczna w firmie", text: "Projektujemy i zakładamy większą uprawę hydroponiczną w siedzibie lub zakładzie firmy, na przykład jako element działań środowiskowych, miejsce warsztatów dla pracowników albo źródło ziół do firmowej kuchni. Zalecamy projektowanie farmy razem z instalacją fotowoltaiczną i bilansem energii." },
+          {
+            label: "Program w szkołach regionu",
+            title: "Program w szkołach regionu",
+            text: "Firma finansuje stanowiska PION.ier w wybranych szkołach, a my wdrażamy je razem z placówkami. Uczniowie przez cały rok prowadzą uprawy i eksperymenty. Pracownicy mogą dołączyć przy montażu albo poprowadzić zajęcia o swoim zawodzie.",
+          },
+          {
+            label: "Farma hydroponiczna w firmie",
+            title: "Farma hydroponiczna w firmie",
+            text: "Projektujemy i zakładamy większą uprawę hydroponiczną w siedzibie lub zakładzie firmy, na przykład jako element działań środowiskowych, miejsce warsztatów dla pracowników albo źródło ziół do firmowej kuchni. Zalecamy projektowanie farmy razem z instalacją fotowoltaiczną i bilansem energii.",
+          },
         ],
       },
       {
@@ -336,11 +365,17 @@ const plSubpages: SubpagesContent = {
       description:
         "Testowaliśmy PION.ier w szkole ponadpodstawowej. Pracujesz z młodszymi dziećmi, seniorami lub w innej placówce? Dopasujemy projekt.",
     },
+    back: BACK.audience,
     hero: {
       eyebrow: "Inne placówki",
       title: "PION.ier w innych placówkach",
       lead: "Testowaliśmy PION.ier w szkole ponadpodstawowej, ale stanowisko działa w każdym budynku i przez cały rok. Jesteśmy otwarci na pracę z innymi grupami. Nie mamy jeszcze gotowych rezultatów z takich miejsc, ale chętnie przygotujemy projekt dopasowany do Waszych uczestników.",
       actions: [{ label: "Porozmawiajmy o projekcie w Waszej placówce", href: A.contact, variant: "primary" }],
+      facts: [
+        { value: "5", label: "typów placówek, w których może działać" },
+        { value: "cały rok", label: "niezależnie od sezonu" },
+        { value: "na miarę", label: "projekt dopasowany do grupy" },
+      ],
     },
     blocks: [
       {
@@ -368,15 +403,16 @@ const plSubpages: SubpagesContent = {
       {
         type: "list",
         heading: "Warsztaty, które możemy poprowadzić",
-        variant: "bullet",
+        variant: "tag",
         items: [
-          "hydroponika — jak to działa,",
-          "jak zacząć i utrzymać uprawę,",
-          "roślinność rodzima,",
-          "bioróżnorodność,",
-          "zero waste,",
-          "rośliny zielarskie (fitoterapia) — wiedza o roślinach, bez porad medycznych.",
+          "Hydroponika — jak to działa",
+          "Jak zacząć i utrzymać uprawę",
+          "Roślinność rodzima",
+          "Bioróżnorodność",
+          "Zero waste",
+          "Rośliny zielarskie (fitoterapia)",
         ],
+        footnote: "Rośliny zielarskie: wiedza o roślinach, bez porad medycznych.",
       },
       {
         type: "cta",
@@ -394,23 +430,29 @@ const plSubpages: SubpagesContent = {
       description:
         "Prowadzimy cały projekt: od doboru i dostawy sprzętu po warsztaty i raporty. Pomagamy szukać finansowania. Pierwsza konsultacja bezpłatna.",
     },
+    back: BACK.process,
     hero: {
       eyebrow: "Oferta i wdrożenie",
       title: "Oferta i wdrożenie",
       lead: "Przeprowadzimy cały projekt — od doboru sprzętu po zajęcia z uczestnikami. Materiały są bezpłatne, a usługi wyceniamy po konsultacji, bo koszt zależy od konfiguracji i zakresu. Pierwsza rozmowa jest bezpłatna.",
       actions: [{ label: "Umów bezpłatną konsultację", href: A.contact, variant: "primary" }],
+      facts: [
+        { value: "gratis", label: "pierwsza konsultacja" },
+        { value: "CC BY 4.0", label: "bezpłatne materiały Edu-Kit" },
+        { value: "pod klucz", label: "cały projekt z jednej ręki" },
+      ],
     },
     blocks: [
       {
-        type: "steps",
+        type: "timeline",
         heading: "Jak wygląda współpraca",
         items: [
-          { title: "Bezpłatna konsultacja", text: "Rozmawiamy o placówce, uczestnikach, miejscu i celach." },
-          { title: "Propozycja projektu i wycena", text: "Konfiguracja stanowiska, plan zajęć, zakres wsparcia." },
-          { title: "Dobór, zamówienie i dostawa sprzętu", text: "Kompletujemy i dostarczamy wszystko, co potrzebne." },
-          { title: "Montaż i start", text: "Stanowisko składają uczestnicy według instrukcji, z naszą pomocą." },
-          { title: "Warsztaty i wsparcie", text: "W zakresie, który ustalimy." },
-          { title: "Raport z realizacji", text: "Jeśli jest potrzebny, np. dla organu prowadzącego, partnera albo grantodawcy." },
+          { marker: "Krok 1", title: "Bezpłatna konsultacja", text: "Rozmawiamy o placówce, uczestnikach, miejscu i celach." },
+          { marker: "Krok 2", title: "Propozycja projektu i wycena", text: "Konfiguracja stanowiska, plan zajęć, zakres wsparcia." },
+          { marker: "Krok 3", title: "Dobór, zamówienie i dostawa sprzętu", text: "Kompletujemy i dostarczamy wszystko, co potrzebne." },
+          { marker: "Krok 4", title: "Montaż i start", text: "Stanowisko składają uczestnicy według instrukcji, z naszą pomocą." },
+          { marker: "Krok 5", title: "Warsztaty i wsparcie", text: "W zakresie, który ustalimy." },
+          { marker: "Krok 6", title: "Raport z realizacji", text: "Jeśli jest potrzebny, np. dla organu prowadzącego, partnera albo grantodawcy." },
         ],
       },
       {
@@ -497,23 +539,58 @@ const plSubpages: SubpagesContent = {
       description:
         "Rozwijamy PION.ier ze szkołami, nauką, samorządami, organizacjami i biznesem. Sprawdź, w czym możemy współpracować.",
     },
+    back: BACK.process,
     hero: {
       eyebrow: "Współpraca",
       title: "Współpraca",
       lead: "PION.ier rozwijamy jako projekt otwarty. Materiały są na wolnej licencji, a kolejne eksperymenty, scenariusze i wdrożenia chcemy tworzyć razem z osobami, które znają się na swojej dziedzinie lepiej niż my.",
       actions: [{ label: "Zaproponuj współpracę", href: A.contact, variant: "primary" }],
+      facts: [
+        { value: "CC BY 4.0", label: "materiały na wolnej licencji" },
+        { value: "otwarty", label: "projekt rozwijany wspólnie" },
+        { value: "4", label: "typy partnerów + firmy" },
+      ],
     },
     blocks: [
       {
-        type: "cards",
+        type: "split",
         heading: "Typy partnerów",
+        intro: "Z każdym typem partnera szukamy czegoś innego i co innego możemy zaoferować.",
+        seekLabel: "Czego szukamy",
+        offerLabel: "Co możemy dać",
+        items: [
+          {
+            title: "Uczelnie i naukowcy",
+            seek: "Propozycji nowych eksperymentów, recenzji protokołów, współpracy przy popularyzacji nauki wśród uczniów.",
+            offer: "Kontakt z uczniami w momencie, gdy wybierają kierunek studiów, i stanowiska, na których eksperymenty prowadzi się w tych samych warunkach. Moduł Badawczy powstał z udziałem dr inż. Małgorzaty Czernickiej, prof. Uniwersytetu Rolniczego w Krakowie.",
+          },
+          {
+            title: "Organizacje pozarządowe",
+            seek: "Organizacji, które chcą prowadzić zajęcia z PION.ier w swoich placówkach albo włączyć go do własnych projektów.",
+            offer: "Otwarte materiały (CC BY 4.0), wsparcie przy wdrożeniu i warsztaty.",
+          },
+          {
+            title: "Partnerzy technologiczni",
+            seek: "Dostawców sprzętu do hydroponiki, oświetlenia i pomiarów, firm zajmujących się czujnikami i rejestracją danych, instalatorów fotowoltaiki.",
+            offer: "Testy w warunkach szkolnych i informację zwrotną od nauczycieli i uczniów.",
+          },
+          {
+            title: "Instytucje finansujące i sponsorzy",
+            seek: "Wsparcia dla placówek, które chcą wdrożyć PION.ier, a nie mają na to środków.",
+            offer: "Opisany program, raporty z realizacji i dane z pomiarów.",
+          },
+        ],
+      },
+      {
+        type: "cards",
+        heading: "A także firmy",
         columns: 2,
         items: [
-          { title: "Uczelnie i naukowcy", text: "**Czego szukamy:** propozycji nowych eksperymentów, recenzji protokołów, współpracy przy popularyzacji nauki wśród uczniów. **Co możemy dać:** kontakt z uczniami w momencie, gdy wybierają kierunek studiów, i stanowiska, na których eksperymenty prowadzi się w tych samych warunkach. Moduł Badawczy powstał z udziałem dr inż. Małgorzaty Czernickiej, prof. Uniwersytetu Rolniczego w Krakowie." },
-          { title: "Organizacje pozarządowe", text: "**Czego szukamy:** organizacji, które chcą prowadzić zajęcia z PION.ier w swoich placówkach albo włączyć go do własnych projektów. **Co możemy dać:** otwarte materiały (CC BY 4.0), wsparcie przy wdrożeniu i warsztaty." },
-          { title: "Partnerzy technologiczni", text: "**Czego szukamy:** dostawców sprzętu do hydroponiki, oświetlenia i pomiarów, firm zajmujących się czujnikami i rejestracją danych, instalatorów fotowoltaiki. **Co możemy dać:** testy w warunkach szkolnych i informację zwrotną od nauczycieli i uczniów." },
-          { title: "Instytucje finansujące i sponsorzy", text: "**Czego szukamy:** wsparcia dla placówek, które chcą wdrożyć PION.ier, a nie mają na to środków. **Co możemy dać:** opisany program, raporty z realizacji i dane z pomiarów." },
-          { title: "Firmy", text: "Program w szkołach regionu albo farma hydroponiczna w firmie.", action: { label: "Partnerstwa dla firm", href: A.companies, variant: "link" } },
+          {
+            title: "Firmy",
+            text: "Program w szkołach regionu albo farma hydroponiczna w firmie.",
+            action: { label: "Partnerstwa dla firm", href: A.companies, variant: "link" },
+          },
         ],
       },
       {
@@ -531,20 +608,27 @@ const plSubpages: SubpagesContent = {
       title: "O projekcie PION.ier — zespół i historia",
       description: "Kto tworzy PION.ier, jak powstał w programie Greenowacje i kto wspiera rozwój mikrolaboratorium.",
     },
+    back: BACK.about,
     hero: {
       eyebrow: "O projekcie",
       title: "O projekcie",
       lead: "PION.ier to połączenie „pionu” — uprawy wertykalnej — i „pioniera”. Uczniowie w projekcie są PION.ierami: obserwują, mierzą, porównują i szukają odpowiedzi.",
       actions: [{ label: "Skontaktuj się z zespołem", href: A.contact, variant: "primary" }],
+      facts: [
+        { value: "3", label: "osoby tworzące projekt" },
+        { value: "Greenowacje", label: "program, w którym powstał" },
+        { value: "2026", label: "pierwsze testy z uczniami" },
+        { value: "CC BY 4.0", label: "licencja materiałów" },
+      ],
     },
     blocks: [
       {
-        type: "prose",
+        type: "timeline",
         heading: "Jak powstał PION.ier",
-        body: [
-          "Zaczęło się od rozmów z nauczycielami i uczniami. Nauczyciele mówili o braku czasu, miejsca i gotowych narzędzi. Uczniowie — że najlepiej uczą się wtedy, gdy mogą coś zrobić i zobaczyć efekt.",
-          "Pierwsza wersja projektu, przygotowana w programie Greenowacje, zakładała samowystarczalny ogród wertykalny. Z czasem uznałyśmy, że najważniejsze jest nie samo uprawianie, ale to, czego uczniowie mogą się nauczyć, badając rośliny. Tak powstało mikrolaboratorium z programem zajęć i eksperymentów.",
-          "W 2026 r. przetestowałyśmy stanowisko z uczniami, poprawiłyśmy konfigurację i opracowałyśmy materiały.",
+        items: [
+          { marker: "Początek", title: "Rozmowy z nauczycielami i uczniami", text: "Nauczyciele mówili o braku czasu, miejsca i gotowych narzędzi. Uczniowie — że najlepiej uczą się wtedy, gdy mogą coś zrobić i zobaczyć efekt." },
+          { marker: "Pierwsza wersja", title: "Samowystarczalny ogród wertykalny", text: "Projekt przygotowany w programie Greenowacje. Z czasem uznałyśmy, że najważniejsze jest nie samo uprawianie, ale to, czego uczniowie mogą się nauczyć, badając rośliny. Tak powstało mikrolaboratorium z programem zajęć i eksperymentów." },
+          { marker: "2026", title: "Testy i materiały", text: "Przetestowałyśmy stanowisko z uczniami, poprawiłyśmy konfigurację i opracowałyśmy materiały." },
         ],
       },
       {
@@ -574,8 +658,9 @@ const plSubpages: SubpagesContent = {
         ],
       },
       {
-        type: "prose",
-        heading: "Licencja materiałów",
+        type: "callout",
+        tone: "cream",
+        title: "Licencja materiałów",
         body: [
           "Materiały PION.ier są udostępnione na licencji CC BY 4.0. Można je kopiować, drukować i przerabiać, podając autorki i informację o programie Greenowacje.",
         ],
@@ -596,35 +681,40 @@ const plSubpages: SubpagesContent = {
       description:
         "Modułowe, mobilne stanowisko edukacyjno-badawcze do całorocznych upraw hydroponicznych i eksperymentów w kontrolowanych warunkach.",
     },
+    back: BACK.solution,
     hero: {
       eyebrow: "Rozwiązanie",
       title: "Mikrolaboratorium, które mieści się w jednej sali",
       lead: "Modułowe, mobilne stanowisko edukacyjno-badawcze do całorocznych upraw hydroponicznych i eksperymentów w kontrolowanych warunkach. Zestaw obejmuje dwie wieże hydroponiczne.",
       actions: [{ label: "Umów bezpłatną konsultację", href: A.contact, variant: "primary" }],
+      facts: [
+        { value: "2", label: "wieże hydroponiczne w zestawie" },
+        { value: "25", label: "miejsc na rośliny w wieży" },
+        { value: "1 sala", label: "mieści się w jednym pomieszczeniu" },
+        { value: "cały rok", label: "uprawa niezależna od sezonu" },
+      ],
     },
     blocks: [
       {
-        type: "table",
+        type: "cards",
         heading: "Z czego składa się stanowisko",
-        columns: ["Element", "Funkcja"],
-        rows: [
-          ["Wieża hydroponiczna", "25 miejsc na rośliny, uprawa bez gleby dzięki obiegowi wody z pożywką"],
-          ["Oświetlenie LED full spectrum", "światło do fotosyntezy niezależnie od warunków zewnętrznych"],
-          ["Namiot uprawowy", "kontrolowana przestrzeń: światło, temperatura, wilgotność"],
-          ["Wentylacja", "wymiana powietrza i stabilne warunki"],
-          ["Napowietrzanie", "więcej tlenu dla systemu korzeniowego"],
-          ["Elementy bezpieczeństwa", "przedłużacze, mocowania, prowadzenie przewodów"],
+        columns: 3,
+        items: [
+          { title: "Wieża hydroponiczna", text: "25 miejsc na rośliny, uprawa bez gleby dzięki obiegowi wody z pożywką." },
+          { title: "Oświetlenie LED full spectrum", text: "Światło do fotosyntezy niezależnie od warunków zewnętrznych." },
+          { title: "Namiot uprawowy", text: "Kontrolowana przestrzeń: światło, temperatura, wilgotność." },
+          { title: "Wentylacja", text: "Wymiana powietrza i stabilne warunki." },
+          { title: "Napowietrzanie", text: "Więcej tlenu dla systemu korzeniowego." },
+          { title: "Elementy bezpieczeństwa", text: "Przedłużacze, mocowania, prowadzenie przewodów." },
         ],
-        note: "Zestaw obejmuje dwie wieże hydroponiczne.",
       },
       {
-        type: "list",
+        type: "steps",
         heading: "Jak to działa",
-        variant: "bullet",
         items: [
-          "Pompa tłoczy wodę z pożywką na górę wieży, a ta spływa z powrotem do zbiornika.",
-          "Rośliny rosną bez gleby, a korzenie mają stały dostęp do wody i składników mineralnych.",
-          "Stanowisko jest mobilne — może stanąć w sali lub na korytarzu.",
+          { title: "Obieg wody", text: "Pompa tłoczy wodę z pożywką na górę wieży, a ta spływa z powrotem do zbiornika." },
+          { title: "Uprawa bez gleby", text: "Rośliny rosną bez gleby, a korzenie mają stały dostęp do wody i składników mineralnych." },
+          { title: "Mobilność", text: "Stanowisko jest mobilne — może stanąć w sali lub na korytarzu." },
         ],
       },
       {

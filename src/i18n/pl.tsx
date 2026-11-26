@@ -21,6 +21,7 @@ const pl = {
     about: "o-projekcie",
     audience: "zastosowania",
     cooperation: "wspolpraca",
+    process: "jak-wspolpracujemy",
     solution: "rozwiazanie",
     materials: "materialy",
     results: "rezultaty",

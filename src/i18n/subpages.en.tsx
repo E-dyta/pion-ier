@@ -10,6 +10,14 @@ const A = {
   offer: subpagePath("en", routes.offer),
 };
 
+/** Back-link targets (labelled by the homepage section the subpage opens from). */
+const BACK = {
+  audience: { label: "Who it's for", section: "audience" },
+  process: { label: "How we work together", section: "process" },
+  about: { label: "About the project", section: "about" },
+  solution: { label: "The solution", section: "solution" },
+};
+
 const PHONE = "+48 512 971 958 (Mon–Fri, 10:00–16:00)";
 
 const enSubpages: SubpagesContent = {
@@ -20,6 +28,7 @@ const enSubpages: SubpagesContent = {
       description:
         "Students build the station, run the growing cycle and the experiments. The teacher gets ready-made lesson plans and instructions. See how to start.",
     },
+    back: BACK.audience,
     hero: {
       eyebrow: "PION.ier at school",
       title: "PION.ier at school",
@@ -27,6 +36,12 @@ const enSubpages: SubpagesContent = {
       actions: [
         { label: "Book a free consultation for your school", href: A.contact, variant: "primary" },
         { label: "Notify me about the materials", href: A.materials, variant: "link" },
+      ],
+      facts: [
+        { value: "10", label: "ready-made lesson plans" },
+        { value: "3", label: "experiment protocols" },
+        { value: "≈1×1 m", label: "of space needed" },
+        { value: "all year", label: "growing and lessons" },
       ],
     },
     blocks: [
@@ -74,32 +89,33 @@ const enSubpages: SubpagesContent = {
         ],
       },
       {
-        type: "table",
-        heading: "What a semester with PION.ier can look like",
-        columns: ["Stage", "Lessons"],
-        rows: [
-          ["Week 1–2", "Plans 1–3: where food comes from, biodiversity, how hydroponics works"],
-          ["Week 3", "Assembling the station and planting (ideally a double lesson block)"],
-          ["Week 4", "Plan 5 or a protocol from the Research Module: designing an experiment"],
-          ["Week 5–8", "Observation: 5–10 minutes a week, plus selected plans (companion planting, smart farming)"],
-          ["Week 9", "Analysing the experiment results"],
-          ["Week 10", "Plans 6 and 9: competencies and green careers"],
-        ],
-        note: "This is a suggestion. Plans can be picked and reordered.",
-      },
-      {
-        type: "cards",
+        type: "toggle",
         heading: "In secondary and vocational schools",
-        columns: 2,
+        intro: "The same materials work across school types — pick your profile.",
         items: [
           {
+            label: "Secondary school",
             title: "Secondary school",
             text: "Most useful for biology-chemistry and maths-science classes. The experiments teach working with a hypothesis, variables and data, and the lessons on jobs and degree paths help with choosing what comes next.",
           },
           {
+            label: "Technical & vocational school",
             title: "Technical and vocational school",
             text: "For profiles linked to nutrition, catering, food technology, agriculture and environmental protection. Herbs and leafy vegetables from your own crop can be used in the workshop. Students learn a technology the industry is starting to adopt.",
           },
+        ],
+      },
+      {
+        type: "timeline",
+        heading: "What a semester with PION.ier can look like",
+        intro: "This is a suggestion — plans can be picked and reordered.",
+        items: [
+          { marker: "Week 1–2", title: "Plans 1–3", text: "Where food comes from, biodiversity, how hydroponics works." },
+          { marker: "Week 3", title: "Assembling the station and planting", text: "Ideally a double lesson block." },
+          { marker: "Week 4", title: "Designing an experiment", text: "Plan 5 or a protocol from the Research Module." },
+          { marker: "Week 5–8", title: "Observation", text: "5–10 minutes a week, plus selected plans (companion planting, smart farming)." },
+          { marker: "Week 9", title: "Analysing the experiment results" },
+          { marker: "Week 10", title: "Competencies and green careers", text: "Plans 6 and 9." },
         ],
       },
       {
@@ -132,8 +148,9 @@ const enSubpages: SubpagesContent = {
         ],
       },
       {
-        type: "prose",
-        heading: "From the pilot",
+        type: "callout",
+        tone: "lime",
+        title: "From the pilot",
         body: [
           "In June and July 2026 students of an upper-secondary school assembled the first station and carried out the transplanting. Their experience helped us improve the instructions and change the configuration to two low towers.",
         ],
@@ -157,11 +174,18 @@ const enSubpages: SubpagesContent = {
       description:
         "One model for schools, cultural centres and social facilities. Roll-out stages, indicators, full service and help securing funding.",
     },
+    back: BACK.audience,
     hero: {
       eyebrow: "PION.ier for local governments",
       title: "PION.ier for local governments",
       lead: "A repeatable model of hands-on nature education for schools, cultural centres and social facilities. We propose roll-out stages and indicators to monitor the results, and our team runs the project and helps secure funding.",
       actions: [{ label: "Book a free consultation for your municipality", href: A.contact, variant: "primary" }],
+      facts: [
+        { value: "3", label: "roll-out models in a municipality" },
+        { value: "4", label: "stages — from pilot to programme" },
+        { value: "all year", label: "runs in any building" },
+        { value: "4.8 kWh", label: "measured use per day" },
+      ],
     },
     blocks: [
       {
@@ -183,14 +207,14 @@ const enSubpages: SubpagesContent = {
         ],
       },
       {
-        type: "steps",
+        type: "timeline",
         heading: "Rolling out in stages",
         intro: "We suggest starting small and expanding the programme based on data.",
         items: [
-          { title: "Stage 1 — pilot (months 1–6)", text: "2–3 stations in selected facilities, e.g. a secondary school and a cultural centre. Staff get to know the solution and the municipality gathers its first observations." },
-          { title: "Stage 2 — evaluation (months 7–12)", text: "Completing the first cycle, a delivery report. The harvest can go to local events or inter-school workshops." },
-          { title: "Stage 3 — expansion (year 2)", text: "More facilities. Leaders from the pilot support the new teams. An inter-school competition is possible, e.g. for the best results with the lowest water and energy use (in preparation)." },
-          { title: "Stage 4 — municipal programme (year 3 onwards)", text: "Based on the data gathered, the municipality can include the programme in its local strategies and apply for external funding." },
+          { marker: "Stage 1 · months 1–6", title: "Pilot", text: "2–3 stations in selected facilities, e.g. a secondary school and a cultural centre. Staff get to know the solution and the municipality gathers its first observations." },
+          { marker: "Stage 2 · months 7–12", title: "Evaluation", text: "Completing the first cycle, a delivery report. The harvest can go to local events or inter-school workshops." },
+          { marker: "Stage 3 · year 2", title: "Expansion", text: "More facilities. Leaders from the pilot support the new teams. An inter-school competition is possible, e.g. for the best results with the lowest water and energy use (in preparation)." },
+          { marker: "Stage 4 · year 3 onwards", title: "Municipal programme", text: "Based on the data gathered, the municipality can include the programme in its local strategies and apply for external funding." },
         ],
       },
       {
@@ -216,27 +240,18 @@ const enSubpages: SubpagesContent = {
         ],
       },
       {
-        type: "list",
-        heading: "Measuring results — quantitative",
-        variant: "bullet",
-        intro: "We propose indicators the municipality can agree with the facilities.",
+        type: "split",
+        heading: "Measuring results",
+        intro: "We propose indicators the municipality can agree with the facilities. These are evaluation goals, not results.",
+        seekLabel: "Quantitative",
+        offerLabel: "Qualitative",
         items: [
-          "number of facilities and participants,",
-          "number and type of experiments carried out,",
-          "water and energy use measured at the stations.",
+          {
+            title: "Programme indicators",
+            seek: "Number of facilities and participants, number and type of experiments carried out, water and energy use measured at the stations.",
+            offer: "Whether students can gather and interpret growing data on their own, whether they understand the links between the growing method and resources, whether the materials cut teachers' preparation time.",
+          },
         ],
-      },
-      {
-        type: "list",
-        heading: "Measuring results — qualitative",
-        variant: "bullet",
-        intro: "Surveys and observation sheets:",
-        items: [
-          "whether students can gather and interpret growing data on their own,",
-          "whether they understand the links between the growing method and resources,",
-          "whether the materials cut teachers' preparation time.",
-        ],
-        footnote: "These are proposed evaluation goals, not results. The observation sheets are part of the materials.",
       },
       {
         type: "callout",
@@ -270,20 +285,34 @@ const enSubpages: SubpagesContent = {
       description:
         "A programme in schools in your region or a hydroponic farm at your company — designed, delivered and documented in a report. Let's talk.",
     },
+    back: BACK.audience,
     hero: {
       eyebrow: "Partnership for companies",
       title: "A partnership with PION.ier for companies",
       lead: "Two ways to get involved: a programme of hands-on nature education in schools in your region, or a hydroponic farm at your company. We design, deliver, run workshops and prepare a delivery report.",
       actions: [{ label: "Let's talk about a partnership", href: A.contact, variant: "primary" }],
+      facts: [
+        { value: "2", label: "directions for cooperation" },
+        { value: "4.8 kWh", label: "measured, not estimated" },
+        { value: "report", label: "delivery report for comms" },
+      ],
     },
     blocks: [
       {
-        type: "cards",
+        type: "toggle",
         heading: "Two directions for cooperation",
-        columns: 2,
+        intro: "Pick the model that fits the company's goals.",
         items: [
-          { title: "A programme in schools in your region", text: "The company funds PION.ier stations in selected schools, and we roll them out together with the facilities. Students run crops and experiments all year. Employees can join the assembly or lead a lesson about their own job." },
-          { title: "A hydroponic farm at your company", text: "We design and set up a larger hydroponic crop at the company's premises or plant, for example as part of environmental activities, a workshop space for employees or a source of herbs for the company kitchen. We recommend designing the farm together with a photovoltaic installation and an energy balance." },
+          {
+            label: "A programme in schools",
+            title: "A programme in schools in your region",
+            text: "The company funds PION.ier stations in selected schools, and we roll them out together with the facilities. Students run crops and experiments all year. Employees can join the assembly or lead a lesson about their own job.",
+          },
+          {
+            label: "A hydroponic farm at your company",
+            title: "A hydroponic farm at your company",
+            text: "We design and set up a larger hydroponic crop at the company's premises or plant, for example as part of environmental activities, a workshop space for employees or a source of herbs for the company kitchen. We recommend designing the farm together with a photovoltaic installation and an energy balance.",
+          },
         ],
       },
       {
@@ -336,11 +365,17 @@ const enSubpages: SubpagesContent = {
       description:
         "We tested PION.ier in an upper-secondary school. Working with younger children, seniors or another kind of facility? We'll adapt the project.",
     },
+    back: BACK.audience,
     hero: {
       eyebrow: "Other facilities",
       title: "PION.ier in other facilities",
       lead: "We tested PION.ier in an upper-secondary school, but the station works in any building and all year round. We're open to working with other groups. We don't have ready results from such places yet, but we'll gladly prepare a project matched to your participants.",
       actions: [{ label: "Let's talk about a project at your facility", href: A.contact, variant: "primary" }],
+      facts: [
+        { value: "5", label: "facility types it can work in" },
+        { value: "all year", label: "whatever the season" },
+        { value: "bespoke", label: "project matched to the group" },
+      ],
     },
     blocks: [
       {
@@ -368,15 +403,16 @@ const enSubpages: SubpagesContent = {
       {
         type: "list",
         heading: "Workshops we can run",
-        variant: "bullet",
+        variant: "tag",
         items: [
-          "hydroponics — how it works,",
-          "how to start and keep a crop going,",
-          "native plants,",
-          "biodiversity,",
-          "zero waste,",
-          "herbal plants (phytotherapy) — plant knowledge, without medical advice.",
+          "Hydroponics — how it works",
+          "How to start and keep a crop going",
+          "Native plants",
+          "Biodiversity",
+          "Zero waste",
+          "Herbal plants (phytotherapy)",
         ],
+        footnote: "Herbal plants: plant knowledge, without medical advice.",
       },
       {
         type: "cta",
@@ -394,23 +430,29 @@ const enSubpages: SubpagesContent = {
       description:
         "We run the whole project: from selecting and delivering the equipment to workshops and reports. We help find funding. The first consultation is free.",
     },
+    back: BACK.process,
     hero: {
       eyebrow: "Offer and roll-out",
       title: "Offer and roll-out",
       lead: "We'll run the whole project — from choosing the equipment to the activities with participants. The materials are free, and we quote the services after a consultation, because the cost depends on the configuration and scope. The first conversation is free.",
       actions: [{ label: "Book a free consultation", href: A.contact, variant: "primary" }],
+      facts: [
+        { value: "free", label: "the first consultation" },
+        { value: "CC BY 4.0", label: "free Edu-Kit materials" },
+        { value: "turnkey", label: "the whole project, one team" },
+      ],
     },
     blocks: [
       {
-        type: "steps",
+        type: "timeline",
         heading: "What cooperation looks like",
         items: [
-          { title: "Free consultation", text: "We talk about the facility, the participants, the place and the goals." },
-          { title: "Project proposal and quote", text: "Station configuration, activity plan, scope of support." },
-          { title: "Selecting, ordering and delivering the equipment", text: "We put together and deliver everything that's needed." },
-          { title: "Assembly and launch", text: "Participants assemble the station following the instructions, with our help." },
-          { title: "Workshops and support", text: "To the extent we agree on." },
-          { title: "Delivery report", text: "If it's needed, e.g. for the governing body, a partner or a grant-giver." },
+          { marker: "Step 1", title: "Free consultation", text: "We talk about the facility, the participants, the place and the goals." },
+          { marker: "Step 2", title: "Project proposal and quote", text: "Station configuration, activity plan, scope of support." },
+          { marker: "Step 3", title: "Selecting, ordering and delivering the equipment", text: "We put together and deliver everything that's needed." },
+          { marker: "Step 4", title: "Assembly and launch", text: "Participants assemble the station following the instructions, with our help." },
+          { marker: "Step 5", title: "Workshops and support", text: "To the extent we agree on." },
+          { marker: "Step 6", title: "Delivery report", text: "If it's needed, e.g. for the governing body, a partner or a grant-giver." },
         ],
       },
       {
@@ -497,23 +539,58 @@ const enSubpages: SubpagesContent = {
       description:
         "We develop PION.ier with schools, academia, local governments, organisations and business. See where we can work together.",
     },
+    back: BACK.process,
     hero: {
       eyebrow: "Cooperation",
       title: "Cooperation",
       lead: "We develop PION.ier as an open project. The materials are under a free licence, and we want to create the next experiments, lesson plans and roll-outs together with people who know their field better than we do.",
       actions: [{ label: "Propose a collaboration", href: A.contact, variant: "primary" }],
+      facts: [
+        { value: "CC BY 4.0", label: "materials under a free licence" },
+        { value: "open", label: "project built together" },
+        { value: "4", label: "partner types + companies" },
+      ],
     },
     blocks: [
       {
-        type: "cards",
+        type: "split",
         heading: "Types of partners",
+        intro: "With each type of partner we're looking for something different and can offer something different.",
+        seekLabel: "What we're looking for",
+        offerLabel: "What we can offer",
+        items: [
+          {
+            title: "Universities and researchers",
+            seek: "Proposals for new experiments, protocol reviews, cooperation on popularising science among students.",
+            offer: "Contact with students at the moment they're choosing a degree, and stations where experiments run under the same conditions. The Research Module was created with Dr Eng. Małgorzata Czernicka, prof. of the University of Agriculture in Kraków.",
+          },
+          {
+            title: "Non-governmental organisations",
+            seek: "Organisations that want to run PION.ier activities in their facilities or fold it into their own projects.",
+            offer: "Open materials (CC BY 4.0), roll-out support and workshops.",
+          },
+          {
+            title: "Technology partners",
+            seek: "Suppliers of hydroponics, lighting and measurement equipment, companies working on sensors and data logging, photovoltaic installers.",
+            offer: "Testing in school conditions and feedback from teachers and students.",
+          },
+          {
+            title: "Funding institutions and sponsors",
+            seek: "Support for facilities that want to roll out PION.ier but lack the funds.",
+            offer: "A documented programme, delivery reports and measurement data.",
+          },
+        ],
+      },
+      {
+        type: "cards",
+        heading: "And companies",
         columns: 2,
         items: [
-          { title: "Universities and researchers", text: "**What we're looking for:** proposals for new experiments, protocol reviews, cooperation on popularising science among students. **What we can offer:** contact with students at the moment they're choosing a degree, and stations where experiments run under the same conditions. The Research Module was created with Dr Eng. Małgorzata Czernicka, prof. of the University of Agriculture in Kraków." },
-          { title: "Non-governmental organisations", text: "**What we're looking for:** organisations that want to run PION.ier activities in their facilities or fold it into their own projects. **What we can offer:** open materials (CC BY 4.0), roll-out support and workshops." },
-          { title: "Technology partners", text: "**What we're looking for:** suppliers of hydroponics, lighting and measurement equipment, companies working on sensors and data logging, photovoltaic installers. **What we can offer:** testing in school conditions and feedback from teachers and students." },
-          { title: "Funding institutions and sponsors", text: "**What we're looking for:** support for facilities that want to roll out PION.ier but lack the funds. **What we can offer:** a documented programme, delivery reports and measurement data." },
-          { title: "Companies", text: "A programme in schools in your region or a hydroponic farm at your company.", action: { label: "Partnership for companies", href: A.companies, variant: "link" } },
+          {
+            title: "Companies",
+            text: "A programme in schools in your region or a hydroponic farm at your company.",
+            action: { label: "Partnership for companies", href: A.companies, variant: "link" },
+          },
         ],
       },
       {
@@ -531,20 +608,27 @@ const enSubpages: SubpagesContent = {
       title: "About PION.ier — the team and the story",
       description: "Who makes PION.ier, how it grew out of the Greenowacje programme and who supports the micro-laboratory.",
     },
+    back: BACK.about,
     hero: {
       eyebrow: "About the project",
       title: "About the project",
       lead: "PION.ier blends “pion” — vertical growing — with “pioneer”. The students in the project are PION.iers: they observe, measure, compare and look for answers.",
       actions: [{ label: "Contact the team", href: A.contact, variant: "primary" }],
+      facts: [
+        { value: "3", label: "people behind the project" },
+        { value: "Greenowacje", label: "the programme it grew in" },
+        { value: "2026", label: "first tests with students" },
+        { value: "CC BY 4.0", label: "materials licence" },
+      ],
     },
     blocks: [
       {
-        type: "prose",
+        type: "timeline",
         heading: "How PION.ier came about",
-        body: [
-          "It started with conversations with teachers and students. Teachers spoke about the lack of time, space and ready-made tools. Students — that they learn best when they can do something and see the effect.",
-          "The first version of the project, prepared in the Greenowacje programme, was a self-sufficient vertical garden. Over time we decided that what matters most isn't the growing itself, but what students can learn by studying the plants. That's how the micro-laboratory, with its programme of activities and experiments, came about.",
-          "In 2026 we tested the station with students, improved the configuration and developed the materials.",
+        items: [
+          { marker: "The start", title: "Conversations with teachers and students", text: "Teachers spoke about the lack of time, space and ready-made tools. Students — that they learn best when they can do something and see the effect." },
+          { marker: "First version", title: "A self-sufficient vertical garden", text: "Prepared in the Greenowacje programme. Over time we decided that what matters most isn't the growing itself, but what students can learn by studying the plants. That's how the micro-laboratory, with its programme of activities and experiments, came about." },
+          { marker: "2026", title: "Tests and materials", text: "We tested the station with students, improved the configuration and developed the materials." },
         ],
       },
       {
@@ -574,8 +658,9 @@ const enSubpages: SubpagesContent = {
         ],
       },
       {
-        type: "prose",
-        heading: "Materials licence",
+        type: "callout",
+        tone: "cream",
+        title: "Materials licence",
         body: [
           "PION.ier materials are released under a CC BY 4.0 licence. You may copy, print and adapt them, crediting the authors and the Greenowacje programme.",
         ],
@@ -596,35 +681,40 @@ const enSubpages: SubpagesContent = {
       description:
         "A modular, mobile education-and-research station for year-round hydroponic growing and experiments in controlled conditions.",
     },
+    back: BACK.solution,
     hero: {
       eyebrow: "Solution",
       title: "A micro-laboratory that fits in a single room",
       lead: "A modular, mobile education-and-research station for year-round hydroponic growing and experiments in controlled conditions. The set includes two hydroponic towers.",
       actions: [{ label: "Book a free consultation", href: A.contact, variant: "primary" }],
+      facts: [
+        { value: "2", label: "hydroponic towers in the set" },
+        { value: "25", label: "plant slots per tower" },
+        { value: "1 room", label: "fits in a single space" },
+        { value: "all year", label: "growing, whatever the season" },
+      ],
     },
     blocks: [
       {
-        type: "table",
+        type: "cards",
         heading: "What the station is made of",
-        columns: ["Element", "Function"],
-        rows: [
-          ["Hydroponic tower", "25 plant slots, soil-free growing thanks to a circulating nutrient solution"],
-          ["Full-spectrum LED lighting", "light for photosynthesis regardless of outside conditions"],
-          ["Grow tent", "a controlled space: light, temperature, humidity"],
-          ["Ventilation", "air exchange and stable conditions"],
-          ["Aeration", "more oxygen for the root system"],
-          ["Safety elements", "extension leads, mounts, cable routing"],
+        columns: 3,
+        items: [
+          { title: "Hydroponic tower", text: "25 plant slots, soil-free growing thanks to a circulating nutrient solution." },
+          { title: "Full-spectrum LED lighting", text: "Light for photosynthesis regardless of outside conditions." },
+          { title: "Grow tent", text: "A controlled space: light, temperature, humidity." },
+          { title: "Ventilation", text: "Air exchange and stable conditions." },
+          { title: "Aeration", text: "More oxygen for the root system." },
+          { title: "Safety elements", text: "Extension leads, mounts, cable routing." },
         ],
-        note: "The set includes two hydroponic towers.",
       },
       {
-        type: "list",
+        type: "steps",
         heading: "How it works",
-        variant: "bullet",
         items: [
-          "A pump sends the nutrient solution to the top of the tower, and it flows back down into the tank.",
-          "The plants grow without soil, and the roots have constant access to water and minerals.",
-          "The station is mobile — it can stand in a classroom or a corridor.",
+          { title: "Water circuit", text: "A pump sends the nutrient solution to the top of the tower, and it flows back down into the tank." },
+          { title: "Soil-free growing", text: "The plants grow without soil, and the roots have constant access to water and minerals." },
+          { title: "Mobility", text: "The station is mobile — it can stand in a classroom or a corridor." },
         ],
       },
       {

@@ -17,6 +17,7 @@ const en: Dictionary = {
     about: "about",
     audience: "use-cases",
     cooperation: "partnership",
+    process: "how-we-work",
     solution: "solution",
     materials: "materials",
     results: "results",
