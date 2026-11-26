@@ -3,6 +3,9 @@ import { routes, subpagePath, type Dictionary } from "@/i18n";
 import { covers } from "@/lib/images";
 import "./Materials.css";
 
+/** E-books whose request page is live. Add a slug here as each e-book is uploaded. */
+const READY = new Set(["przewodnik"]);
+
 export default function Materials({ t }: { t: Dictionary }) {
   const c = t.materials;
   return (
@@ -15,9 +18,11 @@ export default function Materials({ t }: { t: Dictionary }) {
         <p className="lead materials__intro">{c.intro}</p>
 
         <ul className="materials__covers">
-          {covers.map((cover, i) => (
-            <li key={cover.src}>
-              <a className="materials__cover-link" href={subpagePath(t.lang, `${routes.materials}/${c.coverSlugs[i]}`)}>
+          {covers.map((cover, i) => {
+            const slug = c.coverSlugs[i];
+            const ready = READY.has(slug);
+            const info = (
+              <>
                 <Image
                   className="materials__cover"
                   src={cover.src}
@@ -27,15 +32,33 @@ export default function Materials({ t }: { t: Dictionary }) {
                   sizes="(max-width: 767px) 45vw, 150px"
                 />
                 <span className="materials__cover-text">
+                  <span className="materials__cover-num">{c.covers[i].num}</span>
                   <strong>{c.covers[i].audience}</strong>
                   {c.covers[i].desc}
                 </span>
-                <span className="materials__cover-cta" aria-hidden="true">
-                  {c.requestCta} →
+                <span
+                  className={`materials__cover-cta${ready ? "" : " materials__cover-cta--soon"}`}
+                  aria-hidden="true"
+                >
+                  {ready ? `${c.requestCta} →` : c.comingSoon}
                 </span>
-              </a>
-            </li>
-          ))}
+              </>
+            );
+            return (
+              <li key={cover.src}>
+                {ready ? (
+                  <a
+                    className="materials__cover-link"
+                    href={subpagePath(t.lang, `${routes.materials}/${slug}`)}
+                  >
+                    {info}
+                  </a>
+                ) : (
+                  <div className="materials__cover-link materials__cover-link--soon">{info}</div>
+                )}
+              </li>
+            );
+          })}
         </ul>
 
         <div className="materials__pack-block">

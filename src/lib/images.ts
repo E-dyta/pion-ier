@@ -19,8 +19,8 @@ export type SiteImage = {
 const dir = "/assets/images";
 
 export const images = {
-  logo: { src: `${dir}/logo-pionier.png`, width: 103, height: 63 },
-  logoLight: { src: `${dir}/logo-pionier-light.png`, width: 92, height: 57 },
+  logo: { src: `${dir}/logo-pionier.png`, width: 102, height: 64 },
+  logoLight: { src: `${dir}/logo-pionier-light.svg`, width: 96, height: 60 },
   fundingLogos: { src: `${dir}/logos-funding.png`, width: 488, height: 44 },
 
   heroTower: { src: `${dir}/hero-tower-illustration.png`, width: 284, height: 520 },
@@ -56,7 +56,7 @@ export const covers: SiteImage[] = [
   { src: `${dir}/cover-modul-1-wiedzy.png`, width: 144, height: 204 },
   { src: `${dir}/cover-modul-2-operacyjny.png`, width: 144, height: 204 },
   { src: `${dir}/cover-modul-3-techniczny.png`, width: 144, height: 204 },
-  { src: `${dir}/cover-modul-4-edukacyjny.png`, width: 144, height: 204 },
+  { src: `${dir}/cover-modul-4-jst.png`, width: 144, height: 204 },
   { src: `${dir}/cover-modul-5-badawczy.png`, width: 144, height: 204 },
-  { src: `${dir}/cover-modul-6-jst.png`, width: 144, height: 204 },
+  { src: `${dir}/cover-modul-6-edukacyjny.png`, width: 144, height: 204 },
 ];

@@ -10,8 +10,24 @@
   align-items: center;
   justify-content: center;
   height: 12.06em; /* 193px */
-  background-color: var(--color-yellow-pale);
+  background-color: var(--color-green);
   border-radius: var(--radius-md);
+}
+
+/* Temporary initials badge until real photos are delivered */
+.team__initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.75em;
+  height: 3.75em;
+  background-color: var(--color-lime-accent);
+  color: var(--color-green);
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-size: 1.75em;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 .team__name {

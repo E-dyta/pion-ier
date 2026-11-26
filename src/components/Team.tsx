@@ -3,6 +3,15 @@ import "./Team.css";
 
 const people = ["Edyta Mebratu", "Aleksandra Traczuk", "Katarzyna Cichecka"];
 
+/** Temporary avatar until real photos arrive: first letter of each of the first two words. */
+function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w.charAt(0).toUpperCase())
+    .join("");
+}
+
 export default function Team({ t }: { t: Dictionary }) {
   const c = t.team;
   return (
@@ -17,8 +26,8 @@ export default function Team({ t }: { t: Dictionary }) {
           {people.map((name) => (
             <li key={name}>
               {/* TODO: replace with team-{name}.png once photos are delivered */}
-              <div className="team__photo">
-                <span className="note">{c.photoNote}</span>
+              <div className="team__photo" aria-hidden="true">
+                <span className="team__initials">{initials(name)}</span>
               </div>
               <h3 className="team__name">{name}</h3>
               <p className="team__role">{c.role}</p>
