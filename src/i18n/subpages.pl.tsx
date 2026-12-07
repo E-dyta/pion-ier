@@ -24,7 +24,7 @@ const plSubpages: SubpagesContent = {
   /* ===================================================================== DOC 05 */
   schools: {
     meta: {
-      title: "Hydroponika w szkole — zajęcia i eksperymenty | PION.ier",
+      title: "Hydroponika w szkole - zajęcia i eksperymenty | PION.ier",
       description:
         "Uczniowie montują stanowisko, prowadzą uprawę i eksperymenty. Nauczyciel dostaje gotowe scenariusze i instrukcje. Sprawdź, jak zacząć.",
     },
@@ -32,7 +32,7 @@ const plSubpages: SubpagesContent = {
     hero: {
       eyebrow: "PION.ier w szkole",
       title: "PION.ier w szkole",
-      lead: "Zajęcia, na których uczniowie sami budują i prowadzą uprawę, mierzą parametry i sprawdzają własne hipotezy. Nauczyciel ma do tego gotowy program — nie musi znać się na hydroponice.",
+      lead: "Zajęcia, na których uczniowie sami budują i prowadzą uprawę, mierzą parametry i sprawdzają własne hipotezy. Nauczyciel ma do tego gotowy program - nie musi znać się na hydroponice.",
       actions: [
         { label: "Umów bezpłatną konsultację dla szkoły", href: A.contact, variant: "primary" },
         { label: "Powiadom mnie o materiałach", href: A.materials, variant: "link" },
@@ -57,8 +57,8 @@ const plSubpages: SubpagesContent = {
         type: "callout",
         tone: "cream",
         body: [
-          "„Czas, czas… nas nauczycieli ogranicza za każdym razem — i procedury, przestrzeń.” — nauczyciel/ka",
-          "„To fajne, bo inaczej się zapamiętuje — jak się dotyka, wącha, widzi.” — uczeń/uczennica",
+          "„Czas, czas… nas nauczycieli ogranicza za każdym razem - i procedury, przestrzeń.” - nauczyciel/ka",
+          "„To fajne, bo inaczej się zapamiętuje - jak się dotyka, wącha, widzi.” - uczeń/uczennica",
         ],
       },
       {
@@ -70,7 +70,7 @@ const plSubpages: SubpagesContent = {
           "Przesadzają rośliny z ziemi do koszyczków: oczyszczają korzenie, oceniają stan sadzonek, oznaczają je i dokumentują.",
           "Mierzą pH, EC i temperaturę pożywki, wysokość roślin, liczbę liści, a na koniec masę zbiorów.",
           "Prowadzą eksperyment z wieżą badawczą i kontrolną: zmieniają jeden warunek i porównują wyniki.",
-          "Analizują dane — rysują wykresy, sprawdzają hipotezę i zastanawiają się, co zrobić inaczej.",
+          "Analizują dane - rysują wykresy, sprawdzają hipotezę i zastanawiają się, co zrobić inaczej.",
           "Poznają zawody i kierunki studiów, w których te umiejętności się przydają.",
         ],
         footnote: "Uczniowie pracują w zespołach po 4–6 osób. Każdy ma swoje zadanie: montaż, organizację stanowiska, dokumentację, pomiary.",
@@ -83,15 +83,15 @@ const plSubpages: SubpagesContent = {
           "10 scenariuszy lekcji z celami, przebiegiem i wskazówkami do oceny,",
           "3 protokoły eksperymentów z kartami pracy i tabelami danych, przygotowane z udziałem naukowczyni Uniwersytetu Rolniczego w Krakowie,",
           "instrukcje montażu krok po kroku, z podziałem na zespoły i zasadami bezpieczeństwa,",
-          "organizację pracy — role, czasy etapów, listę materiałów, checklisty,",
-          "wiedzę do lekcji — e-book o hydroponice, roślinach rodzimych, bioróżnorodności i zielonych zawodach,",
-          "wsparcie zespołu PION.ier przy starcie i warsztaty tematyczne, jeśli są potrzebne.",
+          "organizację pracy - role, czasy etapów, listę materiałów, checklisty,",
+          "wiedzę do lekcji - e-book o hydroponice, roślinach rodzimych, bioróżnorodności i zielonych zawodach,",
+          "wsparcie zespołu PION.ier przy starcie, a w razie potrzeby także szkolenie prowadzącego, pomoc w doborze i zakupie sprzętu, dostosowanie projektu do poziomu i profilu klasy oraz warsztaty tematyczne - zakres wsparcia ustalamy indywidualnie.",
         ],
       },
       {
         type: "toggle",
         heading: "W liceum i w technikum",
-        intro: "Te same materiały sprawdzają się w różnych typach szkół — wybierz swój profil.",
+        intro: "Te same materiały sprawdzają się w różnych typach szkół - wybierz swój profil.",
         items: [
           {
             label: "Liceum",
@@ -108,7 +108,7 @@ const plSubpages: SubpagesContent = {
       {
         type: "timeline",
         heading: "Jak może wyglądać semestr z PION.ier",
-        intro: "To propozycja — scenariusze można dobierać i przestawiać.",
+        intro: "To propozycja - scenariusze można dobierać i przestawiać.",
         items: [
           { marker: "Tydzień 1–2", title: "Scenariusze 1–3", text: "Skąd bierze się żywność, bioróżnorodność, jak działa hydroponika." },
           { marker: "Tydzień 3", title: "Montaż stanowiska i nasadzenia", text: "Najlepiej jako blok dwóch lekcji." },
@@ -123,8 +123,8 @@ const plSubpages: SubpagesContent = {
         heading: "Ile to wymaga pracy",
         variant: "bullet",
         items: [
-          "Na start: przeczytanie Przewodnika i Modułu Operacyjnego, wybór miejsca, lekcja wprowadzająca, montaż (30–60 minut) i nasadzenia.",
-          "Co tydzień: krótki serwis — pomiar pH i EC, uzupełnienie wody, notatki. Część zadań mogą przejąć uczniowie.",
+          "Na start: przeczytanie Przewodnika i Modułu Operacyjnego, wybór miejsca, lekcja wprowadzająca, montaż (1-2 godziny lekcyjne, w zależności od grupy) i nasadzenia.",
+          "Co tydzień: krótki serwis - pomiar pH i EC, uzupełnienie wody, notatki. Część zadań mogą przejąć uczniowie.",
           "Podczas eksperymentu: 5–10 minut obserwacji tygodniowo i jedna lekcja podsumowująca.",
           "Światło i wentylację włącza timer, więc stanowisko nie wymaga codziennej obsługi.",
         ],
@@ -133,18 +133,18 @@ const plSubpages: SubpagesContent = {
         type: "prose",
         heading: "Bezpieczeństwo",
         body: [
-          "Instrukcje opisują zasady pracy przy urządzeniach elektrycznych i wodzie: gdzie stawiać urządzenia, jak prowadzić przewody, czego nie robić. Płyny do korekty pH dozuje nauczyciel. Przed montażem grupa omawia zasady bezpieczeństwa, a nauczyciel na końcu sprawdza i odbiera stanowisko.",
+          "Instrukcje opisują zasady pracy przy urządzeniach elektrycznych i wodzie: gdzie stawiać urządzenia, jak prowadzić przewody, czego nie robić. Płyny do przygotowania i korygowania pożywki należy dodawać za pomocą miarek, powoli i stopniowo, pod nadzorem osoby dorosłej i zgodnie z instrukcją producenta. Przed montażem grupa omawia zasady bezpieczeństwa, a nauczyciel na końcu sprawdza i odbiera stanowisko.",
         ],
       },
       {
         type: "faq",
         heading: "Pytania dyrektorów",
         items: [
-          { q: "Ile to kosztuje?", a: "Koszt zależy od konfiguracji i zakresu wsparcia. Pierwsza konsultacja jest bezpłatna — po niej przygotujemy wycenę." },
+          { q: "Ile to kosztuje?", a: "Koszt zależy od konfiguracji i zakresu wsparcia. Pierwsza konsultacja jest bezpłatna - po niej przygotujemy wycenę." },
           { q: "Skąd wziąć środki?", a: "Jeśli szkoła jest publiczna i ma pomysł na projekt, możemy wspólnie poszukać programów i sponsorów oraz przygotować wniosek. Nie gwarantujemy pozyskania środków, ale wnosimy doświadczenie w pisaniu wniosków i planowaniu projektów." },
           { q: "Ile miejsca potrzeba?", a: "Ok. 1 × 1 m podłogi, ok. 2 m wysokości i gniazdko elektryczne. Wystarczy sala lekcyjna, pracownia albo korytarz." },
           { q: "Kto zajmuje się stanowiskiem?", a: "Nauczyciel prowadzący z uczniami. Role są opisane w Module Operacyjnym." },
-          { q: "Czy to działa z młodszymi uczniami?", a: "Testowaliśmy PION.ier w szkole ponadpodstawowej. Jesteśmy otwarci na pracę z młodszymi uczniami — porozmawiajmy, jak dopasować materiały." },
+          { q: "Czy to działa z młodszymi uczniami?", a: "Testowaliśmy PION.ier w szkołach ponadpodstawowych. Jesteśmy otwarci na pracę z młodszymi uczniami - porozmawiajmy, jak dopasować materiały." },
         ],
       },
       {
@@ -152,7 +152,7 @@ const plSubpages: SubpagesContent = {
         tone: "lime",
         title: "Z pilotażu",
         body: [
-          "W czerwcu i lipcu 2026 r. uczniowie szkoły ponadpodstawowej zmontowali pierwsze stanowisko i przeprowadzili przesadzanie roślin. Ich doświadczenia pomogły nam poprawić instrukcje i zmienić konfigurację na dwie niskie wieże.",
+          "Od czerwca 2026 roku uczniowie pięciu szkół ponadpodstawowych testują mikrolaboratorium PION.ier. Zebrane doświadczenia pomagają nam dopracowywać instrukcje i konfigurację stanowiska.",
         ],
       },
       {
@@ -182,15 +182,15 @@ const plSubpages: SubpagesContent = {
       actions: [{ label: "Umów bezpłatną konsultację dla gminy", href: A.contact, variant: "primary" }],
       facts: [
         { value: "3", label: "modele wdrożenia w gminie" },
-        { value: "4", label: "etapy — od pilotażu do programu" },
+        { value: "4", label: "etapy - od pilotażu do programu" },
         { value: "cały rok", label: "działa w każdym budynku" },
-        { value: "4,8 kWh", label: "zmierzone zużycie na dobę" },
+        { value: "≈79 kWh", label: "szacowane zużycie na miesiąc" },
       ],
     },
     blocks: [
       {
         type: "prose",
-        heading: "Zamiast jednorazowych akcji — program, który trwa",
+        heading: "Zamiast jednorazowych akcji - program, który trwa",
         body: [
           "Projekty edukacyjno-środowiskowe w gminach często są punktowe: szkolny ogródek, który działa jeden sezon, sprzęt, który po roku nie jest używany, akcja, której efektu nie da się zmierzyć.",
           "PION.ier działa w każdym budynku przez cały rok, ma opisany program zajęć i może być wdrażany w kolejnych placówkach według tego samego modelu.",
@@ -201,8 +201,8 @@ const plSubpages: SubpagesContent = {
         heading: "Trzy modele wdrożenia w gminie",
         columns: 3,
         items: [
-          { title: "Szkoły", text: "Licea, technika i szkoły branżowe — szczególnie profile związane z żywieniem, gastronomią, rolnictwem i ochroną środowiska. Uczniowie prowadzą eksperymenty i pracują z danymi. Ten model testowaliśmy w praktyce." },
-          { title: "Instytucje kultury i edukacji nieformalnej", text: "Domy kultury, biblioteki, świetlice, miejsca aktywności lokalnej. Stanowisko może być miejscem otwartych warsztatów, a zbiory — okazją do spotkań kulinarnych dla mieszkańców. Możliwe zastosowanie, jeszcze nietestowane." },
+          { title: "Szkoły", text: "Licea, technika i szkoły branżowe - szczególnie profile związane z żywieniem, gastronomią, rolnictwem i ochroną środowiska. Uczniowie prowadzą eksperymenty i pracują z danymi. Ten model testowaliśmy w praktyce." },
+          { title: "Instytucje kultury i edukacji nieformalnej", text: "Domy kultury, biblioteki, świetlice, miejsca aktywności lokalnej. Stanowisko może być miejscem otwartych warsztatów, a zbiory - okazją do spotkań kulinarnych dla mieszkańców. Możliwe zastosowanie, jeszcze nietestowane." },
           { title: "Placówki społeczne i opiekuńcze", text: "Domy pomocy społecznej, warsztaty terapii zajęciowej, dzienne domy seniora. Zajęcia z roślinami i projekty łączące pokolenia, np. uczniowie pomagający seniorom w prowadzeniu uprawy. Możliwe zastosowanie, jeszcze nietestowane." },
         ],
       },
@@ -259,14 +259,14 @@ const plSubpages: SubpagesContent = {
         title: "Ile to kosztuje",
         body: [
           "Koszt zależy od liczby placówek i wież, zakresu wsparcia, warsztatów i aktualnych cen sprzętu. Na bezpłatnej konsultacji ustalimy zakres i przygotujemy wycenę.",
-          "Uczciwie o kosztach eksploatacji: stanowisko zużywa ok. 4,8 kWh prądu na dobę (nasz pomiar przy 12 godzinach oświetlenia). Do tego dochodzą nawozy, płyny pH i nasiona na kolejne cykle.",
+          "Uczciwie o kosztach eksploatacji: szacowane zużycie prądu to ok. 79 kWh miesięcznie dla stanowiska z dwiema wieżami i jedną lampą 150 W (wartość oszacowana na podstawie pomiarów godzinowych i przyjętych harmonogramów pracy, a nie pełnego pomiaru miesięcznego). Do tego dochodzą nawozy, płyny pH i nasiona na kolejne cykle.",
         ],
       },
       {
         type: "prose",
         heading: "Stan pilotażu",
         body: [
-          "PION.ier powstał w programie Greenowacje. Pierwsze stanowisko uruchomili uczniowie szkoły ponadpodstawowej w czerwcu 2026 r. Wyniki testów opublikujemy po ich opracowaniu.",
+          "PION.ier powstał w programie Greenowacje. Od czerwca 2026 roku uczniowie pięciu szkół ponadpodstawowych testują mikrolaboratorium PION.ier. Wyniki testów opublikujemy po ich opracowaniu.",
         ],
       },
       {
@@ -283,7 +283,7 @@ const plSubpages: SubpagesContent = {
     meta: {
       title: "Partnerstwo CSR: edukacja przyrodnicza w szkołach | PION.ier",
       description:
-        "Program w szkołach Twojego regionu albo farma hydroponiczna w firmie — zaprojektowane, dostarczone i opisane w raporcie. Porozmawiajmy.",
+        "Program w szkołach Twojego regionu albo farma hydroponiczna w firmie - zaprojektowane, dostarczone i opisane w raporcie. Porozmawiajmy.",
     },
     back: BACK.audience,
     hero: {
@@ -293,7 +293,7 @@ const plSubpages: SubpagesContent = {
       actions: [{ label: "Porozmawiajmy o partnerstwie", href: A.contact, variant: "primary" }],
       facts: [
         { value: "2", label: "kierunki współpracy" },
-        { value: "4,8 kWh", label: "zużycie mierzone, nie szacowane" },
+        { value: "≈79 kWh", label: "szacowane zużycie na miesiąc" },
         { value: "raport", label: "z realizacji do komunikacji" },
       ],
     },
@@ -332,8 +332,39 @@ const plSubpages: SubpagesContent = {
         tone: "lime",
         title: "Bez greenwashingu",
         body: [
-          "Mówimy wprost, co uprawa hydroponiczna daje, a czego nie. Zużywa zwykle znacznie mniej wody niż uprawa w gruncie, ale pod lampami potrzebuje prądu. Jedno szkolne stanowisko zużywa ok. 4,8 kWh na dobę. W raportach z realizacji proponujemy podawać oba zużycia — zmierzone na stanowisku, a nie szacowane.",
-          "Dzięki temu firma może opisać swoje zaangażowanie rzetelnie i bez obietnic, których nie da się obronić.",
+          "PION.ier to edukacyjne, eksperymentalne mikrolaboratorium, a nie komercyjna farma. Nie twierdzimy, że uprawa hydroponiczna jest wolna od kosztów środowiskowych ani że jest automatycznie bardziej ekologiczna od rolnictwa w gruncie.",
+          "Pokazujemy, jak działają nowoczesne technologie uprawy, jakich zasobów wymagają, jakie mają ograniczenia i jak można je optymalizować. Systemy hydroponiczne mogą pracować w obiegu zamkniętym, co bywa sposobem na ograniczenie strat wody wobec upraw bez recyrkulacji - wynik zależy jednak od konstrukcji, gatunku rośliny i sposobu prowadzenia uprawy, więc nie dotyczy każdej sytuacji.",
+          "Największą wartością PION.ier jest to, że uczniowie sami badają te pytania - prowadzą pomiary, eksperymenty i obserwacje, łącząc wiedzę z biologii, chemii, fizyki i analizy danych.",
+        ],
+      },
+      {
+        type: "callout",
+        tone: "cream",
+        title: "Szacunkowe zużycie energii: od około 79 kWh miesięcznie",
+        body: [
+          "Szacunek dla stanowiska obejmującego dwie wieże oświetlane jedną lampą 150 W, uwzględniający wentylację i pompy. Wartość obliczona na podstawie pomiarów godzinowych i przyjętych harmonogramów pracy, a nie pełnego pomiaru miesięcznego.",
+        ],
+      },
+      {
+        type: "faq",
+        heading: "Dowiedz się więcej o zużyciu energii",
+        items: [
+          {
+            q: "Trzy konfiguracje lampy i szacunkowe zużycie",
+            a: "Wszystkie wartości dotyczą kompletnego stanowiska: dwie wieże, jedna lampa LED, wentylacja i pompy. Dla lampy 150 W to ok. 79 kWh miesięcznie (ok. 44 kg CO2), dla 200 W ok. 97 kWh (ok. 54 kg CO2), a dla 300 W ok. 133 kWh (ok. 74 kg CO2). To szacunki, a nie pomiary pełnego miesiąca.",
+          },
+          {
+            q: "Jak liczymy te wartości",
+            a: "Przyjmujemy: lampa 12 godzin dziennie, wentylacja 12 godzin dziennie, pompy 24 godziny dziennie, miesiąc 30 dni. Odczyty godzinowe: lampa LED 300 W to 0,30 kWh/h, wentylacja 0,03 kWh/h, pompy 0,02 kWh/h. Emisje CO2 szacujemy wskaźnikiem KOBiZE 553 kg CO2/MWh (2024).",
+          },
+          {
+            q: "Dlaczego mniejsza lampa nie oznacza o połowę mniejszego zużycia",
+            a: "Lampa 150 W zużywa o połowę mniej energii niż lampa 300 W na poziomie samej lampy, ale całkowite zużycie systemu spada o ok. 40%, ponieważ wentylacja i pompy pracują tak samo niezależnie od mocy lampy.",
+          },
+          {
+            q: "Co można zoptymalizować",
+            a: "Dobór oświetlenia to nie tylko waty - liczą się też PPE (µmol/J), PPF, PPFD i DLI, a światło dobiera się do gatunku, fazy wzrostu i dostępu do światła naturalnego. Zużycie można ograniczać, wybierając energooszczędne LED-y o wysokim PPE, dopasowując intensywność i czas oświetlenia do roślin, stosując ściemnianie i światło naturalne tam, gdzie to możliwe, oraz mierząc realne zużycie poszczególnych elementów. Przy większych instalacjach warto rozważyć fotowoltaikę już na etapie projektu. Nie obiecujemy konkretnego poziomu oszczędności bez pomiarów.",
+          },
         ],
       },
       {
@@ -361,15 +392,15 @@ const plSubpages: SubpagesContent = {
   /* ===================================================================== DOC 08 */
   institutions: {
     meta: {
-      title: "PION.ier w innych placówkach — porozmawiajmy",
+      title: "PION.ier w innych placówkach - porozmawiajmy",
       description:
-        "Testowaliśmy PION.ier w szkole ponadpodstawowej. Pracujesz z młodszymi dziećmi, seniorami lub w innej placówce? Dopasujemy projekt.",
+        "Testowaliśmy PION.ier w szkołach ponadpodstawowych. Pracujesz z młodszymi dziećmi, seniorami lub w innej placówce? Dopasujemy projekt.",
     },
     back: BACK.audience,
     hero: {
       eyebrow: "Inne placówki",
       title: "PION.ier w innych placówkach",
-      lead: "Testowaliśmy PION.ier w szkole ponadpodstawowej, ale stanowisko działa w każdym budynku i przez cały rok. Jesteśmy otwarci na pracę z innymi grupami. Nie mamy jeszcze gotowych rezultatów z takich miejsc, ale chętnie przygotujemy projekt dopasowany do Waszych uczestników.",
+      lead: "Testowaliśmy PION.ier w szkołach ponadpodstawowych, ale stanowisko działa w każdym budynku i przez cały rok. Jesteśmy otwarci na pracę z innymi grupami. Nie mamy jeszcze gotowych rezultatów z takich miejsc, ale chętnie przygotujemy projekt dopasowany do Waszych uczestników.",
       actions: [{ label: "Porozmawiajmy o projekcie w Waszej placówce", href: A.contact, variant: "primary" }],
       facts: [
         { value: "5", label: "typów placówek, w których może działać" },
@@ -388,6 +419,11 @@ const plSubpages: SubpagesContent = {
           { title: "Placówki dla seniorów", text: "Spokojne, regularne zajęcia z roślinami. Projekty łączące pokolenia, w których uczniowie i seniorzy prowadzą uprawę razem." },
           { title: "Placówki dla osób z niepełnosprawnościami", text: "Warsztaty terapii zajęciowej, szkoły i ośrodki specjalne. Praca z roślinami w rytmie dopasowanym do grupy. Dostępność stanowiska oceniamy z placówką przed startem." },
           { title: "Placówki resocjalizacyjne", text: "Zajęcia oparte na systematycznej opiece nad uprawą i pracy w zespole. Projekt przygotowujemy indywidualnie, z uwzględnieniem zasad bezpieczeństwa placówki." },
+          {
+            title: "Masz inny pomysł na wdrożenie?",
+            text: "Skontaktuj się z nami i porozmawiajmy o możliwościach dostosowania PION.ier do Twojej placówki lub pomysłu.",
+            action: { label: "Skontaktuj się", href: A.contact, variant: "link" },
+          },
         ],
       },
       {
@@ -405,7 +441,7 @@ const plSubpages: SubpagesContent = {
         heading: "Warsztaty, które możemy poprowadzić",
         variant: "tag",
         items: [
-          "Hydroponika — jak to działa",
+          "Hydroponika - jak to działa",
           "Jak zacząć i utrzymać uprawę",
           "Roślinność rodzima",
           "Bioróżnorodność",
@@ -426,7 +462,7 @@ const plSubpages: SubpagesContent = {
   /* ===================================================================== DOC 11 */
   offer: {
     meta: {
-      title: "Oferta PION.ier — wdrożenie, warsztaty i finansowanie",
+      title: "Oferta PION.ier - wdrożenie, warsztaty i finansowanie",
       description:
         "Prowadzimy cały projekt: od doboru i dostawy sprzętu po warsztaty i raporty. Pomagamy szukać finansowania. Pierwsza konsultacja bezpłatna.",
     },
@@ -434,7 +470,7 @@ const plSubpages: SubpagesContent = {
     hero: {
       eyebrow: "Oferta i wdrożenie",
       title: "Oferta i wdrożenie",
-      lead: "Przeprowadzimy cały projekt — od doboru sprzętu po zajęcia z uczestnikami. Materiały są bezpłatne, a usługi wyceniamy po konsultacji, bo koszt zależy od konfiguracji i zakresu. Pierwsza rozmowa jest bezpłatna.",
+      lead: "Przeprowadzimy cały projekt - od doboru sprzętu po zajęcia z uczestnikami. Materiały są bezpłatne, a usługi wyceniamy po konsultacji, bo koszt zależy od konfiguracji i zakresu. Pierwsza rozmowa jest bezpłatna.",
       actions: [{ label: "Umów bezpłatną konsultację", href: A.contact, variant: "primary" }],
       facts: [
         { value: "gratis", label: "pierwsza konsultacja" },
@@ -461,7 +497,7 @@ const plSubpages: SubpagesContent = {
         variant: "check",
         items: [
           "Pierwsza konsultacja.",
-          "Materiały Edu-Kit — przewodnik i moduły w PDF oraz filmy, udostępnione na licencji CC BY 4.0 na początku II kwartału 2027 r.",
+          "Materiały Edu-Kit - przewodnik i moduły w PDF oraz filmy, udostępnione na licencji CC BY 4.0 na początku II kwartału 2027 r.",
         ],
       },
       {
@@ -470,10 +506,10 @@ const plSubpages: SubpagesContent = {
         intro: "Każdą usługę wyceniamy indywidualnie.",
         columns: 3,
         items: [
-          { title: "Konsultacje i projektowanie", text: "Dobór konfiguracji do miejsca i grupy. Projektowanie nowych projektów na potrzeby placówki — także poza szkołą." },
+          { title: "Konsultacje i projektowanie", text: "Dobór konfiguracji do miejsca i grupy. Projektowanie nowych projektów na potrzeby placówki - także poza szkołą." },
           { title: "Sprzęt", text: "Dobór produktów, zamówienie i dostawa. Rozbudowa wież dla placówek, które potrzebują większej uprawy." },
-          { title: "Warsztaty tematyczne", text: "Hydroponika, jak zacząć i utrzymać uprawę, roślinność rodzima, bioróżnorodność, zero waste, rośliny zielarskie (fitoterapia) — wiedza o roślinach, bez porad medycznych." },
-          { title: "Programy dla grup szczególnych", text: "Projekty dla placówek resocjalizacyjnych, seniorów oraz młodzieży z niepełnosprawnościami — przygotowywane indywidualnie razem z placówką." },
+          { title: "Warsztaty tematyczne", text: "Hydroponika, jak zacząć i utrzymać uprawę, roślinność rodzima, bioróżnorodność, zero waste, rośliny zielarskie (fitoterapia) - wiedza o roślinach, bez porad medycznych." },
+          { title: "Programy dla grup szczególnych", text: "Projekty dla placówek resocjalizacyjnych, seniorów oraz młodzieży z niepełnosprawnościami - przygotowywane indywidualnie razem z placówką." },
           { title: "Farmy hydroponiczne dla firm", text: "Projekt i założenie większej uprawy w firmie, z rekomendacją łączenia jej z fotowoltaiką.", action: { label: "Partnerstwa dla firm", href: A.companies, variant: "link" } },
           { title: "Raporty", text: "Raport z realizacji projektu: przebieg, uczestnicy, dane z pomiarów, w tym zużycie wody i prądu." },
         ],
@@ -482,7 +518,7 @@ const plSubpages: SubpagesContent = {
         type: "prose",
         heading: "Pomoc w pozyskaniu finansowania",
         body: [
-          "W zespole mamy doświadczenie w pisaniu wniosków grantowych, planowaniu i rozpisywaniu projektów oraz szukaniu programów i sponsorów. Jeśli placówka — zwłaszcza publiczna — ma dobry pomysł na projekt, a brakuje jej środków, możemy przygotować wniosek razem z nią.",
+          "W zespole mamy doświadczenie w pisaniu wniosków grantowych, planowaniu i rozpisywaniu projektów oraz szukaniu programów i sponsorów. Jeśli placówka - zwłaszcza publiczna - ma dobry pomysł na projekt, a brakuje jej środków, możemy przygotować wniosek razem z nią.",
           "Jak się rozliczamy: opłata wstępna i wynagrodzenie zależne od efektu, czyli od naszego udziału w projekcie i wysokości pozyskanych środków. Szczegóły ustalamy indywidualnie.",
           "Czego nie obiecujemy: nie gwarantujemy pozyskania środków. Gwarantujemy rzetelną pracę nad wnioskiem.",
         ],
@@ -493,7 +529,7 @@ const plSubpages: SubpagesContent = {
         title: "Ile to kosztuje?",
         body: [
           "Pierwsza konsultacja jest bezpłatna. Koszt projektu zależy od liczby wież, zakresu konsultacji, warsztatów i materiałów tworzonych na zamówienie oraz od aktualnych cen sprzętu. Po rozmowie przygotujemy wycenę.",
-          "Koszty utrzymania — uczciwie: prąd ok. 4,8 kWh na dobę przy 12 godzinach oświetlenia (nasz pomiar); nawozy, płyny do korekty pH, nasiona lub sadzonki na kolejne cykle; woda uzupełniana raz w tygodniu.",
+          "Koszty utrzymania - uczciwie: szacowane zużycie prądu to ok. 79 kWh miesięcznie dla stanowiska z dwiema wieżami i jedną lampą 150 W (szacunek z pomiarów godzinowych i przyjętych harmonogramów pracy, a nie pełny pomiar miesięczny); nawozy, płyny do korekty pH, nasiona lub sadzonki na kolejne cykle; woda uzupełniana raz w tygodniu.",
         ],
       },
       {
@@ -514,9 +550,9 @@ const plSubpages: SubpagesContent = {
           { q: "Czy trzeba znać się na hydroponice?", a: "Nie. Instrukcje i scenariusze prowadzą krok po kroku, a na starcie pomagamy." },
           { q: "Ile czasu zajmuje uruchomienie?", a: "Montaż trwa zwykle 30–60 minut, nasadzenia ok. 20–30 minut. Najwygodniej zrobić to w bloku dwóch lekcji albo dzień po dniu." },
           { q: "Jak często trzeba zajmować się uprawą?", a: "Raz w tygodniu: pomiar pH i EC, uzupełnienie wody. Światło i wentylację włącza timer." },
-          { q: "Czy stanowisko jest bezpieczne?", a: "Instrukcje opisują zasady pracy z prądem i wodą: urządzenia elektryczne poza zasięgiem wody, przewody prowadzone po stelażu, płyny do korekty pH dozuje dorosły." },
-          { q: "Czy można rozbudować stanowisko?", a: "Tak. Wieże są modułowe — można dołożyć poziomy i miejsca na rośliny. Konfigurację dobieramy podczas konsultacji." },
-          { q: "Ile prądu zużywa stanowisko?", a: "Ok. 4,8 kWh na dobę przy 12 godzinach oświetlenia. W roku szkolnym to trochę mniej, niż zużywa przeciętne gospodarstwo domowe." },
+          { q: "Czy stanowisko jest bezpieczne?", a: "Instrukcje opisują zasady pracy z prądem i wodą: urządzenia elektryczne poza zasięgiem wody, przewody prowadzone po stelażu, a płyny do przygotowania i korygowania pożywki dodaje się miarkami, powoli i pod nadzorem osoby dorosłej." },
+          { q: "Czy można rozbudować stanowisko?", a: "Tak. Wieże są modułowe - można dołożyć poziomy i miejsca na rośliny. Konfigurację dobieramy podczas konsultacji." },
+          { q: "Ile prądu zużywa stanowisko?", a: "Szacunkowo ok. 79 kWh miesięcznie dla stanowiska z dwiema wieżami i jedną lampą 150 W (z wentylacją i pompami). To wartość oszacowana z pomiarów godzinowych i przyjętych harmonogramów pracy, a nie pomiar pełnego miesiąca." },
           { q: "Czy pracujecie poza szkołami?", a: "Tak, jesteśmy otwarci na inne placówki." },
         ],
       },
@@ -535,7 +571,7 @@ const plSubpages: SubpagesContent = {
   /* ===================================================================== DOC 13 */
   cooperation: {
     meta: {
-      title: "Współpraca — uczelnie, organizacje, partnerzy | PION.ier",
+      title: "Współpraca - uczelnie, organizacje, partnerzy | PION.ier",
       description:
         "Rozwijamy PION.ier ze szkołami, nauką, samorządami, organizacjami i biznesem. Sprawdź, w czym możemy współpracować.",
     },
@@ -605,14 +641,14 @@ const plSubpages: SubpagesContent = {
   /* ===================================================================== DOC 14 */
   about: {
     meta: {
-      title: "O projekcie PION.ier — zespół i historia",
+      title: "O projekcie PION.ier - zespół i historia",
       description: "Kto tworzy PION.ier, jak powstał w programie Greenowacje i kto wspiera rozwój mikrolaboratorium.",
     },
     back: BACK.about,
     hero: {
       eyebrow: "O projekcie",
       title: "O projekcie",
-      lead: "PION.ier to połączenie „pionu” — uprawy wertykalnej — i „pioniera”. Uczniowie w projekcie są PION.ierami: obserwują, mierzą, porównują i szukają odpowiedzi.",
+      lead: "PION.ier to połączenie „pionu” - uprawy wertykalnej - i „pioniera”. Uczniowie w projekcie są PION.ierami: obserwują, mierzą, porównują i szukają odpowiedzi.",
       actions: [{ label: "Skontaktuj się z zespołem", href: A.contact, variant: "primary" }],
       facts: [
         { value: "3", label: "osoby tworzące projekt" },
@@ -626,7 +662,7 @@ const plSubpages: SubpagesContent = {
         type: "timeline",
         heading: "Jak powstał PION.ier",
         items: [
-          { marker: "Początek", title: "Rozmowy z nauczycielami i uczniami", text: "Nauczyciele mówili o braku czasu, miejsca i gotowych narzędzi. Uczniowie — że najlepiej uczą się wtedy, gdy mogą coś zrobić i zobaczyć efekt." },
+          { marker: "Początek", title: "Rozmowy z nauczycielami i uczniami", text: "Nauczyciele mówili o braku czasu, miejsca i gotowych narzędzi. Uczniowie - że najlepiej uczą się wtedy, gdy mogą coś zrobić i zobaczyć efekt." },
           { marker: "Pierwsza wersja", title: "Samowystarczalny ogród wertykalny", text: "Projekt przygotowany w programie Greenowacje. Z czasem uznałyśmy, że najważniejsze jest nie samo uprawianie, ale to, czego uczniowie mogą się nauczyć, badając rośliny. Tak powstało mikrolaboratorium z programem zajęć i eksperymentów." },
           { marker: "2026", title: "Testy i materiały", text: "Przetestowałyśmy stanowisko z uczniami, poprawiłyśmy konfigurację i opracowałyśmy materiały." },
         ],
@@ -637,7 +673,7 @@ const plSubpages: SubpagesContent = {
         columns: 3,
         items: [
           { title: "Edyta Mebratu", text: "Socjolożka. Pracowała jako rekruterka i researcherka w międzynarodowych firmach technologicznych. Zna rynek rozwiązań ogrodniczych i dostawców w Polsce i Europie. W projekcie odpowiada za projektowanie rozwiązań, research i materiały cyfrowe." },
-          { title: "Aleksandra Traczuk", text: "Prawniczka. Członkini zarządu Fundacji Pracownia Zmiany — koordynuje projekty, pisze i rozlicza wnioski grantowe. Współpracuje z administracją publiczną. W projekcie odpowiada za analizy prawne, koordynację i kontakt z instytucjami." },
+          { title: "Aleksandra Traczuk", text: "Prawniczka. Członkini zarządu Fundacji Pracownia Zmiany - koordynuje projekty, pisze i rozlicza wnioski grantowe. Współpracuje z administracją publiczną. W projekcie odpowiada za analizy prawne, koordynację i kontakt z instytucjami." },
           { title: "Katarzyna Cichecka", text: "Magister inżynier technologii żywności i żywienia człowieka (SGGW). Od 2003 r. uczy przedmiotów zawodowych w technikum: żywienia, gastronomii, hotelarstwa i technologii żywności. Prowadzi firmę ogrodniczo-budowlaną. Uczy się zielarstwa. W projekcie wnosi praktykę nauczycielską i wiedzę o żywności." },
         ],
       },
@@ -646,7 +682,7 @@ const plSubpages: SubpagesContent = {
         heading: "Współpraca",
         variant: "bullet",
         items: [
-          "**Współpraca merytoryczna:** dr inż. Małgorzata Czernicka, prof. Uniwersytetu Rolniczego w Krakowie — autorka Modułu Badawczego.",
+          "**Współpraca merytoryczna:** dr inż. Małgorzata Czernicka, prof. Uniwersytetu Rolniczego w Krakowie - autorka Modułu Badawczego.",
           "**Oprawa graficzna materiałów:** Adrianna Nowosad.",
         ],
       },
@@ -668,7 +704,7 @@ const plSubpages: SubpagesContent = {
       {
         type: "cta",
         heading: "Porozmawiajmy o PION.ier",
-        text: "Napisz do zespołu — odpowiemy z propozycją pierwszego kroku.",
+        text: "Napisz do zespołu - odpowiemy z propozycją pierwszego kroku.",
         actions: [{ label: "Skontaktuj się z zespołem", href: A.contact, variant: "primary" }],
       },
     ],
@@ -677,7 +713,7 @@ const plSubpages: SubpagesContent = {
   /* ============================================= SOLUTION subpage (moved table) */
   solution: {
     meta: {
-      title: "Rozwiązanie PION.ier — mikrolaboratorium hydroponiczne",
+      title: "Rozwiązanie PION.ier - mikrolaboratorium hydroponiczne",
       description:
         "Modułowe, mobilne stanowisko edukacyjno-badawcze do całorocznych upraw hydroponicznych i eksperymentów w kontrolowanych warunkach.",
     },
@@ -714,7 +750,7 @@ const plSubpages: SubpagesContent = {
         items: [
           { title: "Obieg wody", text: "Pompa tłoczy wodę z pożywką na górę wieży, a ta spływa z powrotem do zbiornika." },
           { title: "Uprawa bez gleby", text: "Rośliny rosną bez gleby, a korzenie mają stały dostęp do wody i składników mineralnych." },
-          { title: "Mobilność", text: "Stanowisko jest mobilne — może stanąć w sali lub na korytarzu." },
+          { title: "Mobilność", text: "Stanowisko jest mobilne - może stanąć w sali lub na korytarzu." },
         ],
       },
       {

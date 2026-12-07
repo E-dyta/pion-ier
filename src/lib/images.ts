@@ -33,6 +33,8 @@ export const images = {
   audienceJst: { src: `${dir}/audience-jst.png`, width: 229, height: 169 },
   audienceBusiness: { src: `${dir}/audience-business.png`, width: 229, height: 169 },
   audienceInstitutions: { src: `${dir}/audience-institutions.png`, width: 229, height: 169 },
+  /** JST module e-book cover, used as the governments-row visual in the Audience section. */
+  audienceJstCover: { src: `${dir}/cover-modul-4-jst.png`, width: 144, height: 204 },
 
   cooperationDecor: { src: `${dir}/cooperation-towers-decor.png`, width: 241, height: 240 },
   processTower: { src: `${dir}/process-tower-illustration.png`, width: 180, height: 329 },

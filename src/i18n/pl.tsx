@@ -10,9 +10,9 @@ const pl = {
   ogLocale: "pl_PL",
 
   meta: {
-    title: "PION.ier — mobilne mikrolaboratorium hydroponiczne dla edukacji",
+    title: "PION.ier - mobilne mikrolaboratorium hydroponiczne dla edukacji",
     description:
-      "PION.ier to mobilne mikrolaboratorium hydroponiczne z kompletem materiałów edukacyjnych. Wdrażamy je w szkołach, instytucjach i społecznościach lokalnych – razem z samorządami i partnerami biznesowymi.",
+      "PION.ier to mobilne mikrolaboratorium hydroponiczne z kompletem materiałów edukacyjnych. Wdrażamy je w szkołach, instytucjach i społecznościach lokalnych - razem z samorządami i partnerami biznesowymi.",
   },
 
   /** Section anchors (used in the URL hash). */
@@ -32,7 +32,7 @@ const pl = {
   skipLink: "Przejdź do treści",
 
   header: {
-    home: "PION.ier — strona główna",
+    home: "PION.ier - strona główna",
     openMenu: "Otwórz menu",
     closeMenu: "Zamknij menu",
     navLabel: "Główna nawigacja",
@@ -68,7 +68,7 @@ const pl = {
   hero: {
     eyebrow: "Seria PION.ier · Innowacja społeczno-edukacyjna",
     title: "Edukacja ekologiczna, którą można zobaczyć, zmierzyć i wyhodować",
-    lead: "PION.ier to mobilne mikrolaboratorium hydroponiczne z kompletem materiałów edukacyjnych. Wdrażamy je w szkołach, instytucjach i społecznościach lokalnych – razem z samorządami i partnerami biznesowymi.",
+    lead: "PION.ier to mobilne mikrolaboratorium hydroponiczne z kompletem materiałów edukacyjnych. Wdrażamy je w szkołach, instytucjach i społecznościach lokalnych - razem z samorządami i partnerami biznesowymi.",
     primary: "Nawiąż współpracę",
     secondary: "Poznaj rozwiązanie",
     asideTitle: "Sprzęt i materiały w jednym",
@@ -84,7 +84,7 @@ const pl = {
     paragraphs: [
       "Uczniowie poznają definicje dotyczące środowiska, klimatu i bioróżnorodności, ale rzadko mają możliwość samodzielnego prowadzenia obserwacji, analizowania danych i wyciągania własnych wniosków.",
       "Edukatorzy pracują przy dużym obciążeniu organizacyjnym. Brakuje czasu na przygotowanie materiałów i zajęć praktycznych wymagających specjalistycznego zaplecza.",
-      "PION.ier łączy mikrolaboratorium hydroponiczne z gotowymi scenariuszami, instrukcjami i narzędziami – w modelu, który można wdrażać w różnych typach placówek, według potrzeb i budżetu.",
+      "PION.ier łączy mikrolaboratorium hydroponiczne z gotowymi scenariuszami, instrukcjami i narzędziami - w modelu, który można wdrażać w różnych typach placówek, według potrzeb i budżetu.",
     ],
     quote: "„Wiedza przestaje być zbiorem definicji, a staje się efektem własnych doświadczeń.”",
     cta: "Poznaj zespół i historię",
@@ -97,7 +97,7 @@ const pl = {
         label: "Inkubator",
         value: (
           <>
-            <strong>Greenowacje</strong> – generator pomysłów dla „zielonych” innowacji
+            <strong>Greenowacje</strong> - generator pomysłów dla „zielonych” innowacji
           </>
         ),
       },
@@ -117,11 +117,11 @@ const pl = {
     title: "Dla kogo jest PION.ier?",
     intro:
       "Elementy systemu i materiały można wykorzystywać razem lub osobno, dopasowując zakres wdrożenia do instytucji.",
-    /** Order: schools, local government, business, institutions. */
+    /** Order: schools, local government, institutions, business. */
     rows: [
       {
         title: "Szkoły i placówki edukacyjne",
-        text: "Praktyczna edukacja przyrodnicza bez przygotowywania wszystkiego od zera.",
+        text: "Praktyczna edukacja przyrodnicza bez przygotowywania wszystkiego od zera. Dostarczamy też dokumentację wspierającą wdrożenie innowacji pedagogicznej w szkole (Prawo oświatowe, art. 1 pkt 18).",
         points: [
           "10 scenariuszy lekcji i karty pracy",
           "eksperymenty badawcze dla uczniów",
@@ -140,7 +140,18 @@ const pl = {
         cta: "Zrealizujmy wspólnie projekt",
       },
       {
-        title: "Biznes – CSR i ESG",
+        kicker: "Kierunek, który chcemy rozwijać",
+        title: "Instytucje resocjalizacyjne i wychowawcze",
+        text: "Uprawa roślin jako przestrzeń praktycznej nauki, aktywizacji i odpowiedzialności.",
+        points: [
+          "zajęcia praktyczne z ekologii i uprawy",
+          "praca zespołowa i wspólna opieka nad uprawą",
+          "pilotaż projektowany razem z instytucją",
+        ],
+        cta: "Zaproponuj pilotaż",
+      },
+      {
+        title: "Biznes - CSR i ESG",
         text: (
           <>
             <strong>Firma nie musi korzystać z systemu, żeby zostać partnerem.</strong> Finansuje wdrożenie w placówce
@@ -154,17 +165,6 @@ const pl = {
         ],
         cta: "Zostań partnerem",
       },
-      {
-        kicker: "Kierunek, który chcemy rozwijać",
-        title: "Instytucje resocjalizacyjne i wychowawcze",
-        text: "Uprawa roślin jako przestrzeń praktycznej nauki, aktywizacji i odpowiedzialności.",
-        points: [
-          "zajęcia praktyczne z ekologii i uprawy",
-          "praca zespołowa i wspólna opieka nad uprawą",
-          "pilotaż projektowany razem z instytucją",
-        ],
-        cta: "Zaproponuj pilotaż",
-      },
     ] as { kicker?: string; title: string; text: ReactNode; points: string[]; cta: string }[],
   },
 
@@ -172,7 +172,7 @@ const pl = {
     eyebrow: "Współpraca",
     title: "Zrealizujmy wspólnie projekt",
     intro: [
-      "Zakres współpracy dopasowujemy do potrzeb instytucji, jej możliwości organizacyjnych i budżetu – od jednego stanowiska po program w wielu placówkach.",
+      "Zakres współpracy dopasowujemy do potrzeb instytucji, jej możliwości organizacyjnych i budżetu - od jednego stanowiska po program w wielu placówkach.",
       "Wybierz ścieżkę, która pasuje do Twojej organizacji. Każdą zaczynamy od rozmowy.",
     ],
     caption: "Ścieżki współpracy z PION.ier",
@@ -206,7 +206,7 @@ const pl = {
       },
     ],
     recommendEyebrow: "Rekomendujemy",
-    recommendText: "Elementy systemu można wdrażać razem lub niezależnie – zaczynając od jednego stanowiska.",
+    recommendText: "Elementy systemu można wdrażać razem lub niezależnie - zaczynając od jednego stanowiska.",
     costsEyebrow: "Inne placówki i podmioty",
     costsNote: "Pracujesz w instytucji spoza listy? Zobacz, jak możemy wdrożyć PION.ier u Ciebie.",
   },
@@ -214,13 +214,13 @@ const pl = {
   process: {
     eyebrow: "Jak wygląda współpraca",
     title: "Od pierwszej rozmowy do pierwszych zbiorów",
-    intro: "Każdy etap dopasowujemy do instytucji lub partnera – od jednego stanowiska po program w wielu placówkach.",
+    intro: "Każdy etap dopasowujemy do instytucji lub partnera - od jednego stanowiska po program w wielu placówkach.",
     steps: [
       { title: "Rozmowa i rozpoznanie potrzeb", text: "Poznajemy instytucję, odbiorców i warunki na miejscu." },
       { title: "Dobór rozwiązania", text: "Wybieramy wersję sprzętu i moduły, które mają sens w danym miejscu." },
       {
         title: "Koncepcja i budżet",
-        text: "Zakres, harmonogram i budżet – także jako podstawa rozmów z partnerem finansującym.",
+        text: "Zakres, harmonogram i budżet - także jako podstawa rozmów z partnerem finansującym.",
       },
       { title: "Wdrożenie", text: "Montaż z zespołem placówki, pierwsze nasadzenia i uruchomienie systemu." },
       { title: "Edukacja i ewaluacja", text: "Zajęcia, eksperymenty i dokumentowanie efektów." },
@@ -230,13 +230,13 @@ const pl = {
       {
         eyebrow: "Oferta i wdrożenie",
         title: "Prowadzimy cały projekt",
-        text: "Od doboru sprzętu po warsztaty i raporty — i pomagamy znaleźć finansowanie.",
+        text: "Od doboru sprzętu po warsztaty i raporty - i pomagamy znaleźć finansowanie.",
         cta: "Zobacz ofertę",
       },
       {
         eyebrow: "Współpraca",
         title: "Rozwijajmy PION.ier razem",
-        text: "Uczelnie, organizacje, partnerzy technologiczni i finansujący — sprawdź, w czym możemy współpracować.",
+        text: "Uczelnie, organizacje, partnerzy technologiczni i finansujący - sprawdź, w czym możemy współpracować.",
         cta: "Nawiąż współpracę",
       },
     ],
@@ -263,7 +263,7 @@ const pl = {
     detailCaptions: [
       "Pompa tłoczy wodę z pożywką na górę wieży, a ta spływa z powrotem do zbiornika.",
       "Rośliny rosną bez gleby, a korzenie mają stały dostęp do wody i składników mineralnych.",
-      "Stanowisko jest mobilne – może stanąć w sali lub na korytarzu.",
+      "Stanowisko jest mobilne - może stanąć w sali lub na korytarzu.",
     ],
   },
 
@@ -311,10 +311,10 @@ const pl = {
     ],
     lessonsTitle: "Przykładowe scenariusze lekcji",
     lessons: [
-      "Przyszłość produkcji żywności – czy tradycyjne rolnictwo wystarczy?",
-      "Hydroponika – jak działa uprawa roślin bez gleby?",
+      "Przyszłość produkcji żywności - czy tradycyjne rolnictwo wystarczy?",
+      "Hydroponika - jak działa uprawa roślin bez gleby?",
       "Uprawy współrzędne w systemach hydroponicznych",
-      "Smart farming i IoT – jak dane pomagają zarządzać uprawą?",
+      "Smart farming i IoT - jak dane pomagają zarządzać uprawą?",
     ],
     lessonsMore: "oraz 6 kolejnych scenariuszy w Module edukacyjnym",
     packTitle: "W pakiecie",
@@ -322,7 +322,7 @@ const pl = {
       { value: "3", text: "scenariusze eksperymentów: pożywka, światło, napowietrzanie" },
       { value: "7", text: "animowanych instrukcji montażu i uprawy" },
       { value: "QR", text: "materiały połączone i dostępne online" },
-      { value: "CC BY 4.0", text: "otwarta licencja – materiały można udostępniać" },
+      { value: "CC BY 4.0", text: "otwarta licencja - materiały można udostępniać" },
     ],
     /** Order: cuttings, baskets, measurements, roots. */
     galleryCaptions: [
@@ -362,7 +362,7 @@ const pl = {
         label: "Inkubator",
         value: (
           <>
-            <strong>Greenowacje</strong> – generator pomysłów dla „zielonych” innowacji
+            <strong>Greenowacje</strong> - generator pomysłów dla „zielonych” innowacji
           </>
         ),
       },
@@ -370,7 +370,7 @@ const pl = {
         label: "Wsparcie merytoryczne",
         value: (
           <>
-            <strong>Uniwersytet Rolniczy w Krakowie</strong> – Moduł badawczy
+            <strong>Uniwersytet Rolniczy w Krakowie</strong> - Moduł badawczy
           </>
         ),
       },
@@ -382,12 +382,12 @@ const pl = {
     title: "Porozmawiajmy o PION.ier w Twojej instytucji",
     lead: "Napisz, kim jesteś i co chcesz zrealizować. Odpowiemy z propozycją pierwszego kroku.",
     details: [
-      ["E-mail", "hello@pionier.com"],
+      ["E-mail", "info@pion-ier.eu"],
       ["Telefon", "+48 512 971 958"],
     ],
   },
 
-  /** Contact form — plain strings only (passed to a client component and used by the server action). */
+  /** Contact form - plain strings only (passed to a client component and used by the server action). */
   form: {
     whoLegend: "Kogo reprezentujesz? *",
     who: {
@@ -447,7 +447,7 @@ const pl = {
     ],
   },
 
-  /** E-book request page (/materialy/[slug]) — the form collects an e-mail; the
+  /** E-book request page (/materialy/[slug]) - the form collects an e-mail; the
    *  automated delivery is wired up later. */
   ebook: {
     eyebrow: "Materiały PION.ier",

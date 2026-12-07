@@ -40,6 +40,20 @@
   object-fit: cover;
 }
 
+/* An e-book cover (portrait) shown inside the landscape frame: contain + centre. */
+.audience__thumb--cover {
+  display: grid;
+  place-items: center;
+  padding: 0.75em;
+}
+
+.audience__thumb--cover img {
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
 .audience__main {
   max-width: 18.75em; /* 300px */
 }
