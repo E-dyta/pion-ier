@@ -176,4 +176,5 @@ DESIGN-SYSTEM.md   # Fluid scaling system & design conventions
 README.md          # This file
 global.css         # Design tokens + reset (moved into your framework during setup)
 best-practice/     # Reference docs about Claude Code
+
 ```
