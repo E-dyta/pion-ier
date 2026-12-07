@@ -4,11 +4,11 @@ import { images, type SiteImage } from "@/lib/images";
 import "./Audience.css";
 
 /** Same order as `audience.rows` in the dictionaries. */
-const visuals: { image: SiteImage; tone: "grey" | "yellow" | "lime"; route: RouteKey }[] = [
+const visuals: { image: SiteImage; tone: "grey" | "yellow" | "lime"; route: RouteKey; cover?: boolean }[] = [
   { image: images.audienceSchools, tone: "grey", route: "schools" },
-  { image: images.audienceJst, tone: "yellow", route: "governments" },
-  { image: images.audienceBusiness, tone: "lime", route: "companies" },
+  { image: images.audienceJstCover, tone: "yellow", route: "governments", cover: true },
   { image: images.audienceInstitutions, tone: "grey", route: "institutions" },
+  { image: images.audienceBusiness, tone: "lime", route: "companies" },
 ];
 
 export default function Audience({ t }: { t: Dictionary }) {
@@ -28,10 +28,10 @@ export default function Audience({ t }: { t: Dictionary }) {
 
         <ul className="audience__list">
           {c.rows.map((row, i) => {
-            const { image, tone, route } = visuals[i];
+            const { image, tone, route, cover } = visuals[i];
             return (
               <li key={row.title} className="audience__row">
-                <div className={`audience__thumb audience__thumb--${tone}`}>
+                <div className={`audience__thumb audience__thumb--${tone}${cover ? " audience__thumb--cover" : ""}`}>
                   <Image
                     src={image.src}
                     alt=""

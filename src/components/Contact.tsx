@@ -17,14 +17,25 @@ export default function Contact({ t }: { t: Dictionary }) {
           <p className="lead contact__lead">{c.lead}</p>
 
           <dl className="contact__details">
-            {c.details.map(([label, value]) => (
-              <div key={label}>
-                <dt className="eyebrow">{label}</dt>
-                <dd>
-                  <span className="note note--block">{value}</span>
-                </dd>
-              </div>
-            ))}
+            {c.details.map(([label, value]) => {
+              const isEmail = value.includes("@");
+              const isPhone = /^[+\d][\d\s]+$/.test(value);
+              const href = isEmail ? `mailto:${value}` : isPhone ? `tel:${value.replace(/\s+/g, "")}` : undefined;
+              return (
+                <div key={label}>
+                  <dt className="eyebrow">{label}</dt>
+                  <dd>
+                    {href ? (
+                      <a className="contact__value contact__value--link" href={href}>
+                        {value}
+                      </a>
+                    ) : (
+                      <span className="contact__value">{value}</span>
+                    )}
+                  </dd>
+                </div>
+              );
+            })}
           </dl>
 
           <Image

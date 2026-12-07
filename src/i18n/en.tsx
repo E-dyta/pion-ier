@@ -7,9 +7,9 @@ const en: Dictionary = {
   ogLocale: "en_GB",
 
   meta: {
-    title: "PION.ier — a mobile hydroponic micro-laboratory for education",
+    title: "PION.ier - a mobile hydroponic micro-laboratory for education",
     description:
-      "PION.ier is a mobile hydroponic micro-laboratory with a complete set of educational materials. We roll it out in schools, institutions and local communities – together with local governments and business partners.",
+      "PION.ier is a mobile hydroponic micro-laboratory with a complete set of educational materials. We roll it out in schools, institutions and local communities - together with local governments and business partners.",
   },
 
   ids: {
@@ -28,7 +28,7 @@ const en: Dictionary = {
   skipLink: "Skip to content",
 
   header: {
-    home: "PION.ier — home page",
+    home: "PION.ier - home page",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     navLabel: "Main navigation",
@@ -63,7 +63,7 @@ const en: Dictionary = {
   hero: {
     eyebrow: "PION.ier series · Social and educational innovation",
     title: "Environmental education you can see, measure and grow",
-    lead: "PION.ier is a mobile hydroponic micro-laboratory with a complete set of educational materials. We roll it out in schools, institutions and local communities – together with local governments and business partners.",
+    lead: "PION.ier is a mobile hydroponic micro-laboratory with a complete set of educational materials. We roll it out in schools, institutions and local communities - together with local governments and business partners.",
     primary: "Work with us",
     secondary: "Explore the solution",
     asideTitle: "Equipment and materials in one",
@@ -79,7 +79,7 @@ const en: Dictionary = {
     paragraphs: [
       "Students learn definitions about the environment, climate and biodiversity, but rarely get the chance to make their own observations, analyse data and draw their own conclusions.",
       "Educators work under a heavy organisational load. There is too little time to prepare materials and hands-on activities that require specialist facilities.",
-      "PION.ier combines a hydroponic micro-laboratory with ready-made lesson plans, instructions and tools – in a model that can be rolled out in different types of institutions, according to their needs and budget.",
+      "PION.ier combines a hydroponic micro-laboratory with ready-made lesson plans, instructions and tools - in a model that can be rolled out in different types of institutions, according to their needs and budget.",
     ],
     quote: "“Knowledge stops being a set of definitions and becomes the result of your own experience.”",
     cta: "Meet the team and the story",
@@ -92,7 +92,7 @@ const en: Dictionary = {
         label: "Incubator",
         value: (
           <>
-            <strong>Greenowacje</strong> – an idea generator for “green” innovations
+            <strong>Greenowacje</strong> - an idea generator for “green” innovations
           </>
         ),
       },
@@ -115,7 +115,7 @@ const en: Dictionary = {
     rows: [
       {
         title: "Schools and educational institutions",
-        text: "Hands-on science education without preparing everything from scratch.",
+        text: "Hands-on science education without preparing everything from scratch. We also provide documentation that supports implementing an educational innovation at school (Polish Education Law, Art. 1(18)).",
         points: [
           "10 lesson plans with worksheets",
           "research experiments for students",
@@ -134,7 +134,18 @@ const en: Dictionary = {
         cta: "Let's run a project together",
       },
       {
-        title: "Business – CSR and ESG",
+        kicker: "A direction we want to develop",
+        title: "Rehabilitation and youth care institutions",
+        text: "Growing plants as a space for practical learning, engagement and responsibility.",
+        points: [
+          "hands-on classes in ecology and growing",
+          "teamwork and shared care for the crop",
+          "a pilot designed together with the institution",
+        ],
+        cta: "Propose a pilot",
+      },
+      {
+        title: "Business - CSR and ESG",
         text: (
           <>
             <strong>A company doesn’t have to use the system to become a partner.</strong> It funds a roll-out in an
@@ -148,17 +159,6 @@ const en: Dictionary = {
         ],
         cta: "Become a partner",
       },
-      {
-        kicker: "A direction we want to develop",
-        title: "Rehabilitation and youth care institutions",
-        text: "Growing plants as a space for practical learning, engagement and responsibility.",
-        points: [
-          "hands-on classes in ecology and growing",
-          "teamwork and shared care for the crop",
-          "a pilot designed together with the institution",
-        ],
-        cta: "Propose a pilot",
-      },
     ],
   },
 
@@ -166,7 +166,7 @@ const en: Dictionary = {
     eyebrow: "Partnership",
     title: "Let's run a project together",
     intro: [
-      "We tailor the scope of cooperation to the institution's needs, organisational capacity and budget – from a single station to a programme across many sites.",
+      "We tailor the scope of cooperation to the institution's needs, organisational capacity and budget - from a single station to a programme across many sites.",
       "Choose the path that fits your organisation. Each one starts with a conversation.",
     ],
     caption: "Ways of working with PION.ier",
@@ -200,7 +200,7 @@ const en: Dictionary = {
       },
     ],
     recommendEyebrow: "We recommend",
-    recommendText: "The system components can be rolled out together or independently – starting with a single station.",
+    recommendText: "The system components can be rolled out together or independently - starting with a single station.",
     costsEyebrow: "Other institutions",
     costsNote: "Work somewhere that isn't on the list? See how we can roll out PION.ier with you.",
   },
@@ -208,7 +208,7 @@ const en: Dictionary = {
   process: {
     eyebrow: "How we work together",
     title: "From the first conversation to the first harvest",
-    intro: "We tailor every stage to the institution or partner – from a single station to a programme across many sites.",
+    intro: "We tailor every stage to the institution or partner - from a single station to a programme across many sites.",
     steps: [
       {
         title: "Conversation and needs assessment",
@@ -220,7 +220,7 @@ const en: Dictionary = {
       },
       {
         title: "Concept and budget",
-        text: "Scope, schedule and budget – also as a basis for talks with a funding partner.",
+        text: "Scope, schedule and budget - also as a basis for talks with a funding partner.",
       },
       {
         title: "Roll-out",
@@ -233,13 +233,13 @@ const en: Dictionary = {
       {
         eyebrow: "Offer and roll-out",
         title: "We run the whole project",
-        text: "From choosing the equipment to workshops and reports — and we help find funding.",
+        text: "From choosing the equipment to workshops and reports - and we help find funding.",
         cta: "See the offer",
       },
       {
         eyebrow: "Cooperation",
         title: "Let's develop PION.ier together",
-        text: "Universities, organisations, technology and funding partners — see where we can work together.",
+        text: "Universities, organisations, technology and funding partners - see where we can work together.",
         cta: "Propose a collaboration",
       },
     ],
@@ -265,7 +265,7 @@ const en: Dictionary = {
     detailCaptions: [
       "A pump pushes the nutrient solution to the top of the tower, and it flows back down to the tank.",
       "Plants grow without soil, and their roots have constant access to water and minerals.",
-      "The station is mobile – it can stand in a classroom or in a corridor.",
+      "The station is mobile - it can stand in a classroom or in a corridor.",
     ],
   },
 
@@ -327,10 +327,10 @@ const en: Dictionary = {
     ],
     lessonsTitle: "Sample lesson plans",
     lessons: [
-      "The future of food production – is traditional farming enough?",
-      "Hydroponics – how does growing plants without soil work?",
+      "The future of food production - is traditional farming enough?",
+      "Hydroponics - how does growing plants without soil work?",
       "Companion planting in hydroponic systems",
-      "Smart farming and IoT – how does data help manage a crop?",
+      "Smart farming and IoT - how does data help manage a crop?",
     ],
     lessonsMore: "plus 6 more lesson plans in the Education Module",
     packTitle: "In the package",
@@ -338,7 +338,7 @@ const en: Dictionary = {
       { value: "3", text: "experiment protocols: nutrient solution, light, aeration" },
       { value: "7", text: "animated assembly and growing instructions" },
       { value: "QR", text: "materials linked together and available online" },
-      { value: "CC BY 4.0", text: "open licence – the materials can be shared" },
+      { value: "CC BY 4.0", text: "open licence - the materials can be shared" },
     ],
     galleryCaptions: [
       "Preparing the seedlings",
@@ -377,7 +377,7 @@ const en: Dictionary = {
         label: "Incubator",
         value: (
           <>
-            <strong>Greenowacje</strong> – an idea generator for “green” innovations
+            <strong>Greenowacje</strong> - an idea generator for “green” innovations
           </>
         ),
       },
@@ -385,7 +385,7 @@ const en: Dictionary = {
         label: "Subject-matter support",
         value: (
           <>
-            <strong>University of Agriculture in Krakow</strong> – Research Module
+            <strong>University of Agriculture in Krakow</strong> - Research Module
           </>
         ),
       },
@@ -397,7 +397,7 @@ const en: Dictionary = {
     title: "Let's talk about PION.ier at your institution",
     lead: "Tell us who you are and what you would like to achieve. We will reply with a suggested first step.",
     details: [
-      ["E-mail", "hello@pionier.com"],
+      ["E-mail", "info@pion-ier.eu"],
       ["Phone", "+48 512 971 958"],
     ],
   },
