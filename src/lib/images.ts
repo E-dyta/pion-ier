@@ -30,11 +30,10 @@ export const images = {
   aboutWorkshop: { src: `${dir}/about-workshop-illustration.png`, width: 497, height: 453 },
 
   audienceSchools: { src: `${dir}/audience-schools.png`, width: 229, height: 169 },
-  audienceJst: { src: `${dir}/audience-jst.png`, width: 229, height: 169 },
+  /** Town-hall illustration, used as the governments-row visual in the Audience section. */
+  audienceJst: { src: `${dir}/audience-jst.webp`, width: 2000, height: 1414 },
   audienceBusiness: { src: `${dir}/audience-business.png`, width: 229, height: 169 },
   audienceInstitutions: { src: `${dir}/audience-institutions.png`, width: 229, height: 169 },
-  /** JST module e-book cover, used as the governments-row visual in the Audience section. */
-  audienceJstCover: { src: `${dir}/cover-modul-4-jst.png`, width: 144, height: 204 },
 
   cooperationDecor: { src: `${dir}/cooperation-towers-decor.png`, width: 241, height: 240 },
   processTower: { src: `${dir}/process-tower-illustration.png`, width: 180, height: 329 },

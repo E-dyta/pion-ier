@@ -6,7 +6,7 @@ import "./Audience.css";
 /** Same order as `audience.rows` in the dictionaries. */
 const visuals: { image: SiteImage; tone: "grey" | "yellow" | "lime"; route: RouteKey; cover?: boolean }[] = [
   { image: images.audienceSchools, tone: "grey", route: "schools" },
-  { image: images.audienceJstCover, tone: "yellow", route: "governments", cover: true },
+  { image: images.audienceJst, tone: "yellow", route: "governments" },
   { image: images.audienceInstitutions, tone: "grey", route: "institutions" },
   { image: images.audienceBusiness, tone: "lime", route: "companies" },
 ];
