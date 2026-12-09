@@ -24,13 +24,15 @@ export default function Team({ t }: { t: Dictionary }) {
 
         <ul className="team__people">
           {people.map((name) => (
-            <li key={name}>
+            <li key={name} className="team__person">
               {/* TODO: replace with team-{name}.png once photos are delivered */}
-              <div className="team__photo" aria-hidden="true">
-                <span className="team__initials">{initials(name)}</span>
+              <span className="team__initials" aria-hidden="true">
+                {initials(name)}
+              </span>
+              <div className="team__text">
+                <h3 className="team__name">{name}</h3>
+                <p className="team__role">{c.role}</p>
               </div>
-              <h3 className="team__name">{name}</h3>
-              <p className="team__role">{c.role}</p>
             </li>
           ))}
         </ul>
