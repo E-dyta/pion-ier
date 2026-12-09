@@ -32,6 +32,17 @@
   margin-top: 1.75em;
 }
 
+/* Lighter primary button in the hero (same lime treatment as the CTA block) */
+.hero__actions .btn {
+  background-color: var(--color-lime-accent);
+  color: var(--color-green);
+  border-color: var(--color-lime-accent);
+}
+
+.hero__actions .btn:hover {
+  background-color: var(--color-lime);
+}
+
 .hero__aside {
   margin-bottom: 0.25em;
   padding: 0.25em 0 0.25em 1.375em;
