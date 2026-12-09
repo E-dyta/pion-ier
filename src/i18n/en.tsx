@@ -276,6 +276,11 @@ const en: Dictionary = {
       "The key part of PION.ier is a complete set of handbooks, lesson plans, instructions and tools. Students start with the Knowledge Module, teachers with the Operations and Education Modules.",
     requestCta: "Request the e-book",
     comingSoon: "Coming soon",
+    carouselLabel: "E-books in the PION.ier series",
+    carouselPrev: "Previous e-book",
+    carouselNext: "Next e-book",
+    carouselGoTo: "Go to e-book",
+    carouselSwipeHint: "Swipe to see more",
     /** Request-page slug for each cover, in the same order as `covers`. */
     coverSlugs: [
       "przewodnik",

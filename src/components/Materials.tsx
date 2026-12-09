@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { routes, subpagePath, type Dictionary } from "@/i18n";
 import { covers } from "@/lib/images";
+import CoverCarousel from "./CoverCarousel";
 import "./Materials.css";
 
 /** E-books whose request page is live. Add a slug here as each e-book is uploaded. */
@@ -9,7 +10,7 @@ const READY = new Set(["przewodnik"]);
 export default function Materials({ t }: { t: Dictionary }) {
   const c = t.materials;
   return (
-    <section className="materials section section--cream" id={t.ids.materials}>
+    <section className="materials materials--carousel section section--cream" id={t.ids.materials}>
       <div className="container">
         <span className="eyebrow">{c.eyebrow}</span>
         <h2 className="title">
@@ -17,7 +18,16 @@ export default function Materials({ t }: { t: Dictionary }) {
         </h2>
         <p className="lead materials__intro">{c.intro}</p>
 
-        <ul className="materials__covers">
+        <CoverCarousel
+          count={covers.length}
+          labels={{
+            region: c.carouselLabel,
+            prev: c.carouselPrev,
+            next: c.carouselNext,
+            goTo: c.carouselGoTo,
+            swipeHint: c.carouselSwipeHint,
+          }}
+        >
           {covers.map((cover, i) => {
             const slug = c.coverSlugs[i];
             const ready = READY.has(slug);
@@ -29,7 +39,7 @@ export default function Materials({ t }: { t: Dictionary }) {
                   alt={c.covers[i].alt}
                   width={cover.width}
                   height={cover.height}
-                  sizes="(max-width: 767px) 45vw, 150px"
+                  sizes="(max-width: 767px) 65vw, (max-width: 991px) 40vw, 360px"
                 />
                 <span className="materials__cover-text">
                   <span className="materials__cover-num">{c.covers[i].num}</span>
@@ -59,7 +69,7 @@ export default function Materials({ t }: { t: Dictionary }) {
               </li>
             );
           })}
-        </ul>
+        </CoverCarousel>
 
         <div className="materials__pack-block">
           <h3 className="materials__subtitle">{c.packTitle}</h3>
