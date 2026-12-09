@@ -274,6 +274,11 @@ const pl = {
       "Kluczowym elementem PION.ier jest komplet podręczników, scenariuszy, instrukcji i narzędzi. Uczniowie zaczynają od Modułu wiedzy, nauczyciele od Modułu operacyjnego i edukacyjnego.",
     requestCta: "Poproś o e-book",
     comingSoon: "Wkrótce",
+    carouselLabel: "E-booki z serii PION.ier",
+    carouselPrev: "Poprzedni e-book",
+    carouselNext: "Następny e-book",
+    carouselGoTo: "Przejdź do e-booka",
+    carouselSwipeHint: "Przesuń, aby zobaczyć więcej",
     /** Request-page slug for each cover, in the same order as `covers`. */
     coverSlugs: [
       "przewodnik",
